@@ -1650,8 +1650,8 @@ export default {
    },
    {
     "k": "richarh",
-    "t": "El blindaje más sofisticado no empuja. Redirige. Y lo hace con tanta gracia que quien choca contra él casi no lo nota.",
-    "s": "Richarh Rojas"
+    "t": "El silencio no siempre es ausencia. A veces es protección.",
+    "s": "Richarh Rojas, Del espejo al puente"
    },
    {
     "k": "recordar",
@@ -1673,7 +1673,7 @@ export default {
    {
     "k": "richarh",
     "t": "Elegir conscientemente a quién dejamos cerca no es elitismo; es autocuidado radical.",
-    "s": "Richarh Rojas"
+    "s": "Richarh Rojas, Del espejo al puente"
    },
    {
     "k": "recordar",
@@ -1728,13 +1728,13 @@ export default {
   "Mi Vida": [
    {
     "k": "richarh",
-    "t": "Tú eres el espejo. Lo que ves en el otro casi siempre empieza en ti.",
-    "s": "Richarh Rojas"
+    "t": "Lo que ves en el otro dice mucho de ti: tu lente, tus heridas, tu entorno, tus raíces.",
+    "s": "Richarh Rojas, Del espejo al puente"
    },
    {
     "k": "richarh",
     "t": "El autoconocimiento sin repetición no cambia nada. Solo informa.",
-    "s": "Richarh Rojas"
+    "s": "Richarh Rojas, Del espejo al puente"
    },
    {
     "k": "autor",
@@ -1765,13 +1765,13 @@ export default {
    },
    {
     "k": "richarh",
-    "t": "La sabiduría relacional no evita el dolor. Evita el desgaste innecesario.",
-    "s": "Richarh Rojas"
+    "t": "Vivir con sabiduría no evita el dolor. Pero evita el desgaste innecesario.",
+    "s": "Richarh Rojas, Del espejo al puente"
    },
    {
     "k": "richarh",
-    "t": "Las relaciones no comienzan afuera, sino adentro.",
-    "s": "Richarh Rojas"
+    "t": "Cuando un conflicto no avanza, antes de buscar al culpable afuera, vale la pena buscarlo adentro. No como castigo. Como punto de partida.",
+    "s": "Richarh Rojas, Del espejo al puente"
    },
    {
     "k": "autor",
@@ -1837,12 +1837,12 @@ export default {
    {
     "k": "richarh",
     "t": "No todo vínculo continúa, pero la vida sí.",
-    "s": "Richarh Rojas"
+    "s": "Richarh Rojas, Del espejo al puente"
    },
    {
     "k": "richarh",
     "t": "Elegir conscientemente a quién dejamos cerca no es elitismo; es autocuidado radical.",
-    "s": "Richarh Rojas"
+    "s": "Richarh Rojas, Del espejo al puente"
    },
    {
     "k": "recordar",
@@ -1864,7 +1864,7 @@ export default {
    {
     "k": "richarh",
     "t": "No insistir no siempre es rendirse. A veces es el acto más respetuoso que puedes ofrecer.",
-    "s": "Richarh Rojas"
+    "s": "Richarh Rojas, Del espejo al puente"
    },
    {
     "k": "recordar",
@@ -1885,8 +1885,8 @@ export default {
    },
    {
     "k": "richarh",
-    "t": "Comprender no es justificar. Ver con claridad no es juzgar. La diferencia lo cambia todo.",
-    "s": "Richarh Rojas"
+    "t": "Entender por qué alguien actúa no elimina lo que esa conducta produce.",
+    "s": "Richarh Rojas, Del espejo al puente"
    },
    {
     "k": "recordar",
@@ -1990,23 +1990,23 @@ export default {
   "Relaciones": [
    {
     "k": "richarh",
-    "t": "Tú eres el espejo. Lo que ves en el otro casi siempre empieza en ti.",
-    "s": "Richarh Rojas"
+    "t": "Lo que ves en el otro dice mucho de ti: tu lente, tus heridas, tu entorno, tus raíces.",
+    "s": "Richarh Rojas, Del espejo al puente"
    },
    {
     "k": "richarh",
-    "t": "Lo que se repite en los vínculos no es casualidad: es información.",
-    "s": "Richarh Rojas"
+    "t": "Así viajan muchos patrones: no en lo que se dice, sino en lo que se repite.",
+    "s": "Richarh Rojas, Del espejo al puente"
    },
    {
     "k": "richarh",
-    "t": "La claridad es más valiosa que las técnicas.",
-    "s": "Richarh Rojas"
+    "t": "No cambias lo que no puedes ver. Y no puedes ver lo que no estás dispuesto a mirar.",
+    "s": "Richarh Rojas, Del espejo al puente"
    },
    {
     "k": "richarh",
-    "t": "Comprender no es justificar. Ver con claridad no es juzgar. La diferencia lo cambia todo.",
-    "s": "Richarh Rojas"
+    "t": "Entender por qué alguien actúa no elimina lo que esa conducta produce.",
+    "s": "Richarh Rojas, Del espejo al puente"
    },
    {
     "k": "dato",
@@ -2108,8 +2108,8 @@ export default {
    },
    {
     "k": "richarh",
-    "t": "La inseguridad no es falta de capacidad. Es una brecha entre lo que alguien puede hacer y lo que cree merecer.",
-    "s": "Richarh Rojas"
+    "t": "La inseguridad no es debilidad. No es falta de inteligencia. No es incapacidad. Es una duda sobre el sujeto.",
+    "s": "Richarh Rojas, Todavía es aquel día… (Estacas)"
    },
    {
     "k": "recordar",
@@ -2209,7 +2209,7 @@ export default {
    {
     "k": "richarh",
     "t": "Elegir conscientemente a quién dejamos cerca no es elitismo; es autocuidado radical.",
-    "s": "Richarh Rojas"
+    "s": "Richarh Rojas, Del espejo al puente"
    },
    {
     "k": "autor",
@@ -2235,8 +2235,8 @@ export default {
   "Responsabilidad": [
    {
     "k": "richarh",
-    "t": "La responsabilidad emocional es un acto de dignidad, no de culpa.",
-    "s": "Richarh Rojas"
+    "t": "No todo vínculo se sostiene. Pero lo que es tu responsabilidad no se abandona por cansancio.",
+    "s": "Richarh Rojas, Del espejo al puente"
    },
    {
     "k": "principio",
@@ -2262,8 +2262,8 @@ export default {
   "Amor": [
    {
     "k": "richarh",
-    "t": "El amor maduro no fuerza, no controla, no se sacrifica sin sentido.",
-    "s": "Richarh Rojas"
+    "t": "El amor más real no fuerza ni controla: cuida, y suelta cuando es necesario.",
+    "s": "Richarh Rojas, Del espejo al puente"
    },
    {
     "k": "autor",
@@ -2348,8 +2348,8 @@ export default {
    },
    {
     "k": "richarh",
-    "t": "Comprender no es justificar. Ver con claridad no es juzgar. La diferencia lo cambia todo.",
-    "s": "Richarh Rojas"
+    "t": "Entender por qué alguien actúa no elimina lo que esa conducta produce.",
+    "s": "Richarh Rojas, Del espejo al puente"
    },
    {
     "k": "recordar",
@@ -2393,7 +2393,7 @@ export default {
    {
     "k": "richarh",
     "t": "Sostener no es aguantar. Es permanecer con dignidad en lo que asumiste.",
-    "s": "Richarh Rojas"
+    "s": "Richarh Rojas, Del espejo al puente"
    },
    {
     "k": "recordar",
@@ -2673,8 +2673,8 @@ export default {
    },
    {
     "k": "richarh",
-    "t": "La sabiduría relacional no evita el dolor. Evita el desgaste innecesario.",
-    "s": "Richarh Rojas"
+    "t": "Vivir con sabiduría no evita el dolor. Pero evita el desgaste innecesario.",
+    "s": "Richarh Rojas, Del espejo al puente"
    },
    {
     "k": "recordar",
@@ -2696,7 +2696,7 @@ export default {
    {
     "k": "richarh",
     "t": "No insistir no siempre es rendirse. A veces es el acto más respetuoso que puedes ofrecer.",
-    "s": "Richarh Rojas"
+    "s": "Richarh Rojas, Del espejo al puente"
    },
    {
     "k": "recordar",
@@ -2710,18 +2710,18 @@ export default {
    [
     {
      "k": "richarh",
-     "t": "Tú eres el espejo. Lo que ves en el otro casi siempre empieza en ti.",
-     "s": "Richarh Rojas"
-    },
-    {
-     "k": "idea",
-     "t": "Tres preguntas ordenan cualquier relación: ¿quién soy yo en mis relaciones?, ¿quién es el otro realmente? y ¿cómo decido sin destruirme?",
-     "s": "Richarh Rojas"
+     "t": "Lo que ves en el otro dice mucho de ti: tu lente, tus heridas, tu entorno, tus raíces.",
+     "s": "Richarh Rojas, Del espejo al puente"
     },
     {
      "k": "richarh",
-     "t": "Lo que se repite en los vínculos no es casualidad: es información.",
-     "s": "Richarh Rojas"
+     "t": "Primero el espejo. Luego lo que hay detrás. Luego el puente.",
+     "s": "Richarh Rojas, Del espejo al puente"
+    },
+    {
+     "k": "richarh",
+     "t": "Así viajan muchos patrones: no en lo que se dice, sino en lo que se repite.",
+     "s": "Richarh Rojas, Del espejo al puente"
     },
     {
      "k": "recordar",
@@ -2732,18 +2732,18 @@ export default {
    [
     {
      "k": "richarh",
-     "t": "Comprender no es justificar. Ver con claridad no es juzgar. La diferencia lo cambia todo.",
-     "s": "Richarh Rojas"
-    },
-    {
-     "k": "idea",
-     "t": "La emoción inicial no se controla: se reconoce. Lo que sí puede entrenarse es el espacio entre lo que sientes y lo que haces.",
-     "s": "Richarh Rojas"
+     "t": "Entender por qué alguien actúa no elimina lo que esa conducta produce.",
+     "s": "Richarh Rojas, Del espejo al puente"
     },
     {
      "k": "richarh",
-     "t": "La responsabilidad emocional es un acto de dignidad, no de culpa.",
-     "s": "Richarh Rojas"
+     "t": "Cuando sientas que el enojo llega, antes de hablar o de silenciarte, espera 24 horas. No para guardarlo. Para elegir.",
+     "s": "Richarh Rojas, Todavía es aquel día… (Estacas)"
+    },
+    {
+     "k": "richarh",
+     "t": "No todo vínculo se sostiene. Pero lo que es tu responsabilidad no se abandona por cansancio.",
+     "s": "Richarh Rojas, Del espejo al puente"
     },
     {
      "k": "dato",
@@ -2755,17 +2755,17 @@ export default {
     {
      "k": "richarh",
      "t": "No todo vínculo continúa, pero la vida sí.",
-     "s": "Richarh Rojas"
+     "s": "Richarh Rojas, Del espejo al puente"
     },
     {
      "k": "richarh",
-     "t": "La sabiduría relacional no evita el dolor. Evita el desgaste innecesario.",
-     "s": "Richarh Rojas"
+     "t": "Vivir con sabiduría no evita el dolor. Pero evita el desgaste innecesario.",
+     "s": "Richarh Rojas, Del espejo al puente"
     },
     {
-     "k": "idea",
-     "t": "Antes de leer a alguien, aprende a observar sin concluir: primero lo que ves, después lo que supones.",
-     "s": "Richarh Rojas"
+     "k": "richarh",
+     "t": "Creer que ya conocemos al otro es una de las formas más silenciosas de dejar de verlo.",
+     "s": "Richarh Rojas, Del espejo al puente"
     },
     {
      "k": "recordar",
@@ -2777,17 +2777,17 @@ export default {
     {
      "k": "richarh",
      "t": "Sostener no es aguantar. Es permanecer con dignidad en lo que asumiste.",
-     "s": "Richarh Rojas"
+     "s": "Richarh Rojas, Del espejo al puente"
     },
     {
      "k": "richarh",
      "t": "No insistir no siempre es rendirse. A veces es el acto más respetuoso que puedes ofrecer.",
-     "s": "Richarh Rojas"
+     "s": "Richarh Rojas, Del espejo al puente"
     },
     {
-     "k": "idea",
-     "t": "Cómo trata una persona a quienes no pueden devolverle nada es el indicador más honesto de quién es.",
-     "s": "Richarh Rojas"
+     "k": "richarh",
+     "t": "Conocer al otro no es adivinar sus intenciones. Es leer lo que muestra cuando algo cuesta.",
+     "s": "Richarh Rojas, Del espejo al puente"
     },
     {
      "k": "recordar",
@@ -2798,18 +2798,18 @@ export default {
    [
     {
      "k": "richarh",
-     "t": "La inseguridad no es falta de capacidad. Es una brecha entre lo que alguien puede hacer y lo que cree merecer.",
-     "s": "Richarh Rojas"
+     "t": "La inseguridad no es debilidad. No es falta de inteligencia. No es incapacidad. Es una duda sobre el sujeto.",
+     "s": "Richarh Rojas, Todavía es aquel día… (Estacas)"
     },
     {
      "k": "richarh",
-     "t": "La dependencia no es falta de inteligencia. Es falta de práctica en confiar en el propio criterio.",
-     "s": "Richarh Rojas"
+     "t": "La confusión no es ignorancia. No es falta de inteligencia. No es debilidad. Es información no verificada actuada como certeza.",
+     "s": "Richarh Rojas, Todavía es aquel día… (Estacas)"
     },
     {
-     "k": "idea",
-     "t": "Las emociones son señales neutrales. El problema aparece cuando quedan atrapadas en el pasado y deciden por ti sin que lo notes.",
-     "s": "Richarh Rojas"
+     "k": "richarh",
+     "t": "El problema no es sentir esas emociones. El problema es cuando una emoción queda atrapada en un momento del pasado y desde ahí controla el presente sin que tú lo sepas.",
+     "s": "Richarh Rojas, Todavía es aquel día… (Estacas)"
     },
     {
      "k": "recordar",
@@ -2821,17 +2821,17 @@ export default {
     {
      "k": "richarh",
      "t": "Elegir conscientemente a quién dejamos cerca no es elitismo; es autocuidado radical.",
-     "s": "Richarh Rojas"
+     "s": "Richarh Rojas, Del espejo al puente"
     },
     {
      "k": "richarh",
-     "t": "El blindaje más sofisticado no empuja. Redirige. Y lo hace con tanta gracia que quien choca contra él casi no lo nota.",
-     "s": "Richarh Rojas"
+     "t": "No toda cercanía es vínculo; a veces es exposición sin cuidado.",
+     "s": "Richarh Rojas, Del espejo al puente"
     },
     {
      "k": "idea",
      "t": "A veces lo que te detiene es una atadura vieja que ya no te sujeta, como el elefante que nunca intentó soltar la estaca. Conviene preguntarse cuál es la tuya.",
-     "s": "Idea de Jorge Bucay, retomada por Richarh Rojas"
+     "s": "Idea de Jorge Bucay, retomada por Richarh Rojas en Todavía es aquel día… (Estacas)"
     },
     {
      "k": "recordar",
@@ -2843,17 +2843,17 @@ export default {
     {
      "k": "richarh",
      "t": "El autoconocimiento sin repetición no cambia nada. Solo informa.",
-     "s": "Richarh Rojas"
+     "s": "Richarh Rojas, Del espejo al puente"
     },
     {
      "k": "richarh",
-     "t": "El amor maduro no fuerza, no controla, no se sacrifica sin sentido.",
-     "s": "Richarh Rojas"
+     "t": "El amor más real no fuerza ni controla: cuida, y suelta cuando es necesario.",
+     "s": "Richarh Rojas, Del espejo al puente"
     },
     {
      "k": "richarh",
-     "t": "La claridad es más valiosa que las técnicas.",
-     "s": "Richarh Rojas"
+     "t": "No cambias lo que no puedes ver. Y no puedes ver lo que no estás dispuesto a mirar.",
+     "s": "Richarh Rojas, Del espejo al puente"
     },
     {
      "k": "recordar",
