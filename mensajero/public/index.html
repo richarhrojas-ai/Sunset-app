@@ -157,7 +157,7 @@ dialog#cal[open]{display:block;overflow:auto}
 .bar a.on{color:var(--ink);border-bottom-color:var(--gold-t)}
 
 /* ── TEMAS: íconos en el cielo ── */
-.temas{position:absolute;z-index:2;left:16px;right:16px;top:86px;max-width:828px;margin:0 auto;padding:9px 6px 8px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;
+.temas{position:absolute;z-index:2;left:16px;right:16px;top:86px;max-width:828px;margin:0 auto;padding:9px 6px 8px;display:grid;grid-template-columns:repeat(var(--n,7),minmax(0,1fr));gap:2px;
   border-radius:20px;background:rgba(10,6,20,.3);border:1px solid rgba(255,255,255,.13);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .temas button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:2px 0;min-width:0;color:rgba(255,255,255,.85)}
 .temas .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);transition:transform .2s,background .2s,border-color .2s}
@@ -529,7 +529,7 @@ details.mi-nota textarea{min-height:72px;margin-top:6px;font-size:calc(15px*var(
 .inf-tareas li{display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:4px 10px;align-items:center;color:var(--ink2)}
 .inf-tareas li b{font-weight:400;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
 .inf-tareas li .barra{grid-column:1/-1;margin-top:0}
-.inf-anio{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:84px}
+.inf-anio{display:grid;grid-template-columns:repeat(var(--n,12),minmax(0,1fr));gap:4px;align-items:end;height:84px}
 .inf-anio button{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;font-size:calc(11.5px*var(--fz,1));color:var(--ink3);text-transform:uppercase;letter-spacing:.04em}
 .inf-anio button i{display:block;width:100%;max-width:22px;border-radius:4px 4px 0 0;background:linear-gradient(0deg,var(--amber),var(--gold));min-height:2px}
 .inf-anio button[aria-current="true"]{color:var(--gold-t)}
@@ -690,7 +690,7 @@ textarea{width:100%;min-height:96px;border-radius:12px;border:1px solid var(--li
 <dialog class="hoja" id="hoja" aria-labelledby="hoja-t"></dialog>
 <dialog class="hoja" id="biblio" aria-labelledby="biblio-t"></dialog>
 <dialog class="hoja" id="cal" aria-labelledby="cal-t"><div id="cal-cont"></div>
-  <details class="cal-anio"><summary>El año completo · 53 semanas</summary><p class="cal-pie" style="text-align:left;padding:6px 2px">La barra de cada semana muestra tus días al aire. Tocá una semana para ir a ella.</p><div class="anio" id="anio"></div><div class="leyenda" id="leyenda"></div></details></dialog>
+  <details class="cal-anio"><summary id="anio-t">El año completo · 53 semanas</summary><p class="cal-pie" style="text-align:left;padding:6px 2px">La barra de cada semana muestra tus días al aire. Tocá una semana para ir a ella.</p><div class="anio" id="anio"></div><div class="leyenda" id="leyenda"></div></details></dialog>
 <dialog class="copia" id="flyer" aria-labelledby="flyer-t"><div class="flyer-cab"><h2 id="flyer-t" class="kicker">Flyer del versículo</h2><div class="modo flyer-modo" role="group" aria-label="Estilo del flyer"><button type="button" data-fmodo="noche" aria-pressed="true">Noche</button><button type="button" data-fmodo="dia" aria-pressed="false">Día</button></div></div>
   <label class="pg-campo flyer-firma"><span>Tu nombre (en el flyer va con el nombre de tu programa)</span><input id="flyer-firma" maxlength="40" placeholder="Por ejemplo: Juan Pérez" autocomplete="name"></label>
   <img id="flyer-img" alt="Flyer del versículo del día" style="width:100%;border-radius:12px;margin:10px 0;display:block">
@@ -735,7 +735,7 @@ textarea{width:100%;min-height:96px;border-radius:12px;border:1px solid var(--li
     <div class="exportar"><p class="muted">Para coordinación: un archivo con todo tu año (cada programa y cada día). Mandalo cuando te lo pidan; el director lo suma con los de los demás locutores.</p><button class="btn mini" id="bajar-datos">Descargar mis datos (planilla)</button></div></div></details>
   </div>
 
-  <h3 class="grupo-t">La serie 2027</h3>
+  <h3 class="grupo-t" id="serie-t">La serie 2027</h3>
   <div class="grupo">
   <details class="fold" id="s-marco"><summary><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5c-3.5-.5-6.5 0-8.5 1.5zM12 6.5v13"/></svg></span>Historia bíblica y marcos</summary><div class="fold-body"><div id="marco"></div>
     <div><h4>Guion con IA</h4><p class="muted" style="font-size:calc(14px*var(--fz,1))">Todo lo de la semana (tema, subtemas, valor y versículos de cada día) listo para pegar en una IA y armar tu propio guion.</p>
@@ -985,7 +985,7 @@ const progs = () => get('cfg/programas') || ['p1'];
 let prog = progs().includes(get('cfg/activo')) ? get('cfg/activo') : 'p1';
 const pref = id => id === 'p1' ? '' : id + '/';
 const ck = k => 'cfg/' + pref(prog) + k;
-const keyBase = (w, k) => `${DATA.anio}/w${w.n}/${k}`;
+const keyBase = (w, k) => `${w.anio || DATA.anio}/w${w.n}/${k}`;
 const key = (w, k) => keyBase(w, pref(prog) + k);
 const kPrep = (w, it) => it.g === 'Contenido' ? keyBase(w, 'prep/' + it.id) : key(w, 'prep/' + it.id);
 const conProg = (id, fn) => { const antes = prog; prog = id; try { return fn(); } finally { prog = antes; } };
@@ -1032,6 +1032,15 @@ function semanaHoy() {
   return i >= 0 ? i : (hoyD < dateOf(sem[0].inicio) ? 0 : sem.length-1);
 }
 let cur = semanaHoy();
+sem.forEach((w, j) => { w.ix = j; });
+// meses que cubre la app (puede cruzar de año: diciembre 2026 + 2027); m = índice de periodo
+const PER = []; { const a = dateOf(sem[0].inicio), b = dateOf(sem[sem.length-1].inicio); a.setDate(a.getDate() + (sem[0].desde || 0)); b.setDate(b.getDate() + 6); const tope = new Date(sem[sem.length-1].anio || DATA.anio, 11, 31); if (b > tope) b.setTime(+tope);
+  for (const d = new Date(a.getFullYear(), a.getMonth(), 1); d <= b; d.setMonth(d.getMonth() + 1)) PER.push({a: d.getFullYear(), m: d.getMonth()}); }
+const perDe = f => PER.findIndex(p => p.a === f.getFullYear() && p.m === f.getMonth());
+const enPer = (f, k) => !!PER[k] && f.getFullYear() === PER[k].a && f.getMonth() === PER[k].m;
+$('anio-t').textContent = `${DATA.titulo ? 'Todas las semanas' : 'El año completo'} · ${sem.length} semanas`;
+$('serie-t').textContent = DATA.titulo || `La serie ${DATA.anio}`;
+const ANIO_TXT = PER[0].a === PER[PER.length-1].a ? String(PER[0].a) : `${PER[0].a}–${PER[PER.length-1].a}`;
 const fmt = d => d.toLocaleDateString('es-PY', {day:'numeric', month:'long'});
 
 // modo claro: la misma escena con luz de mañana. Cielo y lomas se aclaran hacia el blanco, con el tono de cada color;
@@ -1060,7 +1069,7 @@ function prepPct(w) {
    Coordinación puede abrirla con su clave; cada apertura queda registrada (AAAA/wN/correccion). */
 const CLAVE_COORD = '1009';   // provisoria: con sincronización pasa al servidor
 const abiertas = new Set();
-const cerrada = w => sem.indexOf(w) + 2 <= semanaHoy() && hoyD >= dateOf(sem[sem.indexOf(w) + 2].inicio) && !abiertas.has(w.n);
+const cerrada = w => sem.indexOf(w) + 2 <= semanaHoy() && hoyD >= dateOf(sem[sem.indexOf(w) + 2].inicio) && !abiertas.has(w.ix);
 const limiteDe = w => { const j = sem.indexOf(w); return j + 1 < sem.length ? fechaDia(sem[j + 1], 6) : fechaDia(w, 13); };
 const bloqueada = () => { if (!cerrada(sem[cur])) return false; avisar('Semana cerrada: pedí la corrección a coordinación'); return true; };
 function pintarPlazo(w) {
@@ -1068,7 +1077,7 @@ function pintarPlazo(w) {
   const corr = get(keyBase(w, 'correccion')) || [];
   let html = '', cls = '';
   if (cerrada(w)) { cls = 'cerrada'; html = `<span><b>Semana cerrada.</b> Se podía marcar hasta el ${largo}.</span><button class="btn mini" data-corregir>Corregir (coordinación)</button>`; }
-  else if (abiertas.has(w.n)) { cls = 'gracia'; html = `<span><b>Abierta por coordinación</b> para corregir. El cambio queda registrado.</span>`; }
+  else if (abiertas.has(w.ix)) { cls = 'gracia'; html = `<span><b>Abierta por coordinación</b> para corregir. El cambio queda registrado.</span>`; }
   else if (hoyD > fechaDia(w, 6) && hoyD <= lim) { cls = 'gracia'; html = `<span><b>Semana pasada:</b> podés completar tus marcas hasta el ${largo}.</span>`; }
   else if (corr.length) html = `<span>Corregida por coordinación el ${corr.map(t => fcorta(new Date(t))).join(', ')}.</span>`;
   for (const id of ['plazo', 'plazo-prep']) { $(id).className = 'plazo ' + cls; $(id).innerHTML = html; }
@@ -1077,7 +1086,7 @@ function pintarPlazo(w) {
 function corregirSemana() {
   const w = sem[cur], c = prompt(`Semana ${w.n} cerrada. Clave de coordinación para abrirla:`);
   if (c === null) return; if (c.trim() !== CLAVE_COORD) return avisar('Clave incorrecta');
-  abiertas.add(w.n); set(keyBase(w, 'correccion'), [...(get(keyBase(w, 'correccion')) || []), Date.now()]); render(); avisar(`Semana ${w.n} abierta para corregir`);
+  abiertas.add(w.ix); set(keyBase(w, 'correccion'), [...(get(keyBase(w, 'correccion')) || []), Date.now()]); render(); avisar(`Semana ${w.n} abierta para corregir`);
 }
 
 // fechas de la próxima semana de cada tema (la que está en curso o la siguiente); al terminar el año, la última
@@ -1089,19 +1098,19 @@ const proximaDe = t => { const l = sem.filter(w => w.tema === t); const w = l.fi
 /* calendario por mes: cada semana con su color, ícono y tema; tocar una semana lleva a ella */
 let calMes = null;
 function abrirCal(m) {
-  calMes = Math.max(0, Math.min(11, m ?? mesDe(sem[cur])));
-  const d = $('cal'), ini = new Date(DATA.anio, calMes, 1), fin = new Date(DATA.anio, calMes + 1, 0), hoyI = semanaHoy();
+  calMes = Math.max(0, Math.min(PER.length - 1, m ?? mesDe(sem[cur])));
+  const d = $('cal'), ini = new Date(PER[calMes].a, PER[calMes].m, 1), fin = new Date(PER[calMes].a, PER[calMes].m + 1, 0), hoyI = semanaHoy();
   const semanas = sem.filter(w => dateOf(w.inicio) <= fin && fechaDia(w, 6) >= ini);
-  const fila = w => { const i = w.n - 1, p = PAL[w.color] || PAL.Lila;
-    const dias = [0,1,2,3,4,5,6].map(k => { const f = fechaDia(w, k), fuera = f.getMonth() !== calMes || k < (w.desde || 0), esp = especialDe(w, k);
+  const fila = w => { const i = w.ix, p = PAL[w.color] || PAL.Lila;
+    const dias = [0,1,2,3,4,5,6].map(k => { const f = fechaDia(w, k), fuera = !enPer(f, calMes) || k < (w.desde || 0), esp = especialDe(w, k);
       return `<span class="${[fuera && 'fuera', +f === +hoyD && 'hoy', esp && 'esp'].filter(Boolean).join(' ')}"${esp ? ` title="${esc(esp)}"` : ''}>${f.getDate()}</span>`; }).join('');
     return `<li><button data-i="${i}" class="${i === cur ? 'viendo' : ''}" style="--c:${p.sw}"><span class="cal-info"><span class="ic">${icono(w.tema)}</span>
       <span class="cal-txt"><b>${esc(TEMA_TXT[w.tema] || w.tema)}</b><span>${esc(w.enfoque)}</span></span>
       <span class="cal-n">Sem ${w.n}<small>${esc(w.color)}</small>${i === hoyI ? '<em>Esta semana</em>' : ''}</span></span>
       <span class="cal-dias">${dias}</span></button></li>`; };
   $('cal-cont').innerHTML = `<div class="cal-head"><button data-cm="-1" aria-label="Mes anterior"${calMes === 0 ? ' disabled' : ''}>‹</button>
-      <h2 id="cal-t">${MESES[calMes][0].toUpperCase() + MESES[calMes].slice(1)} ${DATA.anio}</h2>
-      <button data-cm="1" aria-label="Mes siguiente"${calMes === 11 ? ' disabled' : ''}>›</button><button id="cal-x" aria-label="Cerrar">×</button></div>
+      <h2 id="cal-t">${MESES[calMes][0].toUpperCase() + MESES[calMes].slice(1)} ${PER[calMes].a}</h2>
+      <button data-cm="1" aria-label="Mes siguiente"${calMes === PER.length - 1 ? ' disabled' : ''}>›</button><button id="cal-x" aria-label="Cerrar">×</button></div>
     <div class="cal-sem-dias" aria-hidden="true">${DIAS.map(x => `<span>${x[0]}</span>`).join('')}</div>
     <ol class="cal-lista">${semanas.map(fila).join('')}</ol>
     <p class="cal-pie">Tocá una semana para ir a ella. Las fechas especiales llevan un punto.</p>`;
@@ -1113,7 +1122,7 @@ function render() {
   pintarEscena();
   const ini = fechaDia(w, w.desde || 0), fin = fechaDia(w, 6);
   const mes = d => d.toLocaleDateString('es-PY', {month: 'short'}).replace('.', '');
-  const rango = (ini.getMonth() === fin.getMonth() ? `${ini.getDate()}–${fin.getDate()} ${mes(fin)}` : `${ini.getDate()} ${mes(ini)} – ${fin.getDate()} ${mes(fin)}`) + (fin.getFullYear() !== DATA.anio ? ' ' + fin.getFullYear() : '');
+  const rango = (ini.getMonth() === fin.getMonth() ? `${ini.getDate()}–${fin.getDate()} ${mes(fin)}` : `${ini.getDate()} ${mes(ini)} – ${fin.getDate()} ${mes(fin)}`) + (fin.getFullYear() !== (w.anio || DATA.anio) ? ' ' + fin.getFullYear() : '');
   $('h-tema').textContent = TEMA_TXT[w.tema] || w.tema;
   $('h-enfoque').textContent = w.enfoque;
   // dorado = semana en curso (en el cuadro y en su ícono); otra semana del mismo color se ve distinta para no confundirse
@@ -1127,13 +1136,14 @@ function render() {
     : w.subtemas.map((s, i) => `<li><span>${i+1}</span><button data-ir="${[1,3,5][i]}">${esc(s.titulo)}</button></li>`).join('');
   const antes = hoyD < dateOf(sem[0].inicio);
   $('h-aviso').hidden = !(antes && cur === 0);
-  if (antes) $('h-aviso').textContent = `El año arranca el ${fmt(fechaDia(sem[0], sem[0].desde || 0))} de ${DATA.anio} · faltan ${Math.ceil((fechaDia(sem[0], sem[0].desde || 0)-hoyD)/864e5)} días`;
+  if (antes) $('h-aviso').textContent = `${DATA.arranca || 'El año arranca'} el ${fmt(fechaDia(sem[0], sem[0].desde || 0))} de ${fechaDia(sem[0], sem[0].desde || 0).getFullYear()} · faltan ${Math.ceil((fechaDia(sem[0], sem[0].desde || 0)-hoyD)/864e5)} días`;
   $('prev').disabled = cur === 0; $('next').disabled = cur === sem.length-1;
   document.title = `${w.enfoque} · Edificando una Cultura`;
 
   // íconos de los 7 temas en el cielo: el de la semana resaltado
   const temaHoy = sem[hoyI].tema;
-  $('temas').innerHTML = TEMAS.map(t => `<button data-t="${esc(t)}" aria-current="${t === w.tema}" class="${t === temaHoy ? 'es-actual' : ''}" aria-haspopup="dialog">
+  const temasSem = TEMAS.filter(t => sem.some(s => s.tema === t)); $('temas').style.setProperty('--n', temasSem.length);
+  $('temas').innerHTML = temasSem.map(t => `<button data-t="${esc(t)}" aria-current="${t === w.tema}" class="${t === temaHoy ? 'es-actual' : ''}" aria-haspopup="dialog">
     <span class="ic">${icono(t)}</span><small>${esc(TEMA_CORTO[t] || t)}</small><span class="prox-f">${proximaDe(t)}</span></button>`).join('');
 
   // ficha
@@ -1208,10 +1218,10 @@ function renderHistorias() {
   const tarjeta = (h, i) => `<details class="loc"><summary>${esc(h.titulo)}</summary><div class="in"><p>${conCitas(h.texto)}</p>
     <p class="muted" style="font-size:calc(13.5px*var(--fz,1))">${h.temas.map(t => HIST_TXT[t] || t).join(' · ')} · Libro, ${esc(h.pagina)}</p>
     <div class="acciones copiar"><button class="btn mini" data-hist="${i}">Copiar</button></div></div></details>`;
-  const ini = fechaDia(w, w.desde || 0), fin = fechaDia(w, 6), aniv = new Date(DATA.anio, ANIVERSARIO.mes, ANIVERSARIO.dia);
+  const ini = fechaDia(w, w.desde || 0), fin = fechaDia(w, 6), aniv = new Date(fin.getFullYear(), ANIVERSARIO.mes, ANIVERSARIO.dia);
   const h = aniv >= ini && aniv <= fin ? H[0] : historiaDe(w);   // semana del aniversario: la historia del origen de la radio
   $('historias').innerHTML = H.length ? `
-    ${aniv >= ini && aniv <= fin ? `<div class="especial"><b>Esta semana: aniversario de Mensajero · ${DATA.anio - ANIVERSARIO.desde} años</b><span>El ${ANIVERSARIO.dia} de marzo. Es un buen momento para contar una historia de la radio.</span></div>` : ''}
+    ${aniv >= ini && aniv <= fin ? `<div class="especial"><b>Esta semana: aniversario de Mensajero · ${fin.getFullYear() - ANIVERSARIO.desde} años</b><span>El ${ANIVERSARIO.dia} de marzo. Es un buen momento para contar una historia de la radio.</span></div>` : ''}
     ${h ? `<div><h4>Historia de esta semana</h4><div class="vers-base"><b style="font-size:calc(17px*var(--fz,1))">${esc(h.titulo)}</b><p>${conCitas(h.texto)}</p>
       <p class="muted" style="font-size:calc(13.5px*var(--fz,1))">Libro «Tejiendo vida en los corazones», Samuel Sosa, 2011, ${esc(h.pagina)}</p>
       <div class="acciones copiar"><button class="btn mini" data-hist="${H.indexOf(h)}">Copiar</button></div></div></div>` : ''}
@@ -1223,8 +1233,8 @@ $('historias').onclick = e => { const b = e.target.closest('[data-hist]'); if (b
 $('mensajero').onclick = e => { const b = e.target.closest('[data-txt]'); if (b) copiar(b.dataset.txt); };
 
 /* registro: versículos por su fecha, subtemas por el día en que se marcaron */
-const MESES = Array.from({length: 12}, (_, m) => new Date(DATA.anio, m, 1).toLocaleDateString('es-PY', {month: 'long'}));
-$('mes').innerHTML = MESES.map((m, i) => `<option value="${i}">${m} ${DATA.anio}</option>`).join('');
+const MESES = PER.map(p => new Date(p.a, p.m, 1).toLocaleDateString('es-PY', {month: 'long'}));
+$('mes').innerHTML = MESES.map((m, i) => `<option value="${i}">${m} ${PER[i].a}</option>`).join('');
 function registro() {
   const vs = [];
   for (const w of sem) w.dias.forEach((d, i) => { if (get(key(w, 'aire'+i))) vs.push({f: fechaDia(w, i), w, txt: `${DIAS[i]} · ${d.ref}`}); });
@@ -1235,16 +1245,16 @@ function diasEn(f) {
   const h = (get(ck('historial')) || []).filter(x => x.desde <= +f).sort((a, b) => b.desde - a.desde);
   return h.length ? h[0].dias : cfgPrograma().dias;
 }
-const mesEnCurso = m => hoyD.getFullYear() === DATA.anio && hoyD.getMonth() === m;
+const mesEnCurso = m => enPer(hoyD, m);
 function diasDelMes(m) {   // cuántos días de mi programa caen en el mes hasta hoy (los que faltan no cuentan), con los días que regían cada fecha
-  const fin = new Date(DATA.anio, m+1, 0).getDate(); let n = 0;
-  for (let d = 1; d <= fin; d++) { const f = new Date(DATA.anio, m, d); if (f > hoyD) break; if (diasEn(f).includes(f.getDay())) n++; }
+  const {a, m: mm} = PER[m], fin = new Date(a, mm+1, 0).getDate(); let n = 0;
+  for (let d = 1; d <= fin; d++) { const f = new Date(a, mm, d); if (f > hoyD) break; if (diasEn(f).includes(f.getDay())) n++; }
   return n;
 }
 // reemplazos: del locutor, no de un programa (clave sin prefijo, valor = programa reemplazado)
 const reemplazos = filtro => { const r = []; for (const s of sem) for (let i = 0; i < 7; i++) { const v = get(keyBase(s, 'reem'+i)), f = fechaDia(s, i);
   if (typeof v === 'string' && filtro(s, f)) r.push({f, w: s, i, prog: v}); } return r; };
-const enMesDe = m => (s, f) => f.getMonth() === m && f.getFullYear() === DATA.anio;
+const enMesDe = m => (s, f) => enPer(f, m);
 function filaReem(w, m) {
   const n = [reemplazos(s => s === w).length, reemplazos(enMesDe(m)).length, reemplazos(() => true).length];
   return n[2] ? `<tr><th scope="row">Reemplazos</th><td>${n[0]}</td><td>${n[1]}</td><td>${n[2]}</td></tr>` : '';
@@ -1252,7 +1262,7 @@ function filaReem(w, m) {
 // mensajes del mes por canal, del programa activo
 function msgsMes(m) {
   const t = {}; for (const s of sem) for (let i = 0; i < 7; i++) { const f = fechaDia(s, i);
-    if (f.getMonth() !== m || f.getFullYear() !== DATA.anio || modoDe(s, i) !== 'vivo') continue;
+    if (!enPer(f, m) || modoDe(s, i) !== 'vivo') continue;
     const o = msgsDe(s, i); for (const c of CANALES) t[c.id] = (t[c.id] || 0) + (+o[c.id] || 0); }
   return t;
 }
@@ -1292,26 +1302,26 @@ function todosProgs(m) {
 }
 function renderRegistro(m) {
   $('mes').value = m;
-  const vs = registro(), v = vs.filter(x => x.f.getMonth() === m && x.f.getFullYear() === DATA.anio).sort((a, b) => a.f - b.f);
+  const vs = registro(), v = vs.filter(x => enPer(x.f, m)).sort((a, b) => a.f - b.f);
   const total = diasDelMes(m), w = sem[cur];
   const cuenta = (k, filtro) => { let n = 0; for (const s of sem) for (let i = 0; i < 7; i++) if (get(key(s, k+i)) && filtro(s, fechaDia(s, i))) n++; return n; };
-  const enSem = s => s === w, enMes = (s, f) => f.getMonth() === m && f.getFullYear() === DATA.anio, todo = () => true;
+  const enSem = s => s === w, enMes = (s, f) => enPer(f, m), todo = () => true;
   const fila = (t, k) => `<tr><th scope="row">${t}</th><td>${cuenta(k, enSem)}</td><td>${cuenta(k, enMes)}</td><td>${cuenta(k, todo)}</td></tr>`;
   const suma = (fn, filtro) => { let n = 0; for (const s of sem) for (let i = 0; i < 7; i++) if (filtro(s, fechaDia(s, i))) n += +fn(s, i) || 0; return n; };
   const filaF = (t, fn) => `<tr><th scope="row">${t}</th><td>${suma(fn, enSem)}</td><td>${suma(fn, enMes)}</td><td>${suma(fn, todo)}</td></tr>`;
-  $('tiles').innerHTML = `<table class="tabla-reg"><thead><tr><th></th><th>Semana ${w.n}</th><th>${MESES[m]}</th><th>${DATA.anio}</th></tr></thead>
+  $('tiles').innerHTML = `<table class="tabla-reg"><thead><tr><th></th><th>Semana ${w.n}</th><th>${MESES[m]}</th><th>${ANIO_TXT}</th></tr></thead>
     <tbody>${fila('Días al aire', 'aire')}${filaF('En vivo', (s, i) => get(key(s, 'aire'+i)) && modoDe(s, i) === 'vivo')}${filaF('Grabados', (s, i) => get(key(s, 'aire'+i)) && modoDe(s, i) === 'grabado')}${fila('Entrevistas', 'ent')}${filaReem(w, m)}</tbody></table>${todosProgs(m)}
     <p class="muted" style="font-size:calc(14px*var(--fz,1));margin-top:8px">${MESES[m][0].toUpperCase() + MESES[m].slice(1)}: ${v.length} de ${total} días${mesEnCurso(m) ? ' (hasta hoy)' : ''} ${progs().length > 1 ? 'de «' + esc(nombreProg(prog)) + '»' : 'de tu programa'} al aire (${total ? Math.min(100, Math.round(v.length / total * 100)) : 0}%).</p>`;
-  $('reg-v').innerHTML = v.map(x => `<li><time>${fcorta(x.f)}</time><button data-i="${x.w.n-1}">${esc(x.txt)} <span class="muted">· semana ${x.w.n}</span></button></li>`).join('')
+  $('reg-v').innerHTML = v.map(x => `<li><time>${fcorta(x.f)}</time><button data-i="${x.w.ix}">${esc(x.txt)} <span class="muted">· semana ${x.w.n}</span></button></li>`).join('')
     || `<li class="muted" style="display:block">Ningún día marcado al aire en ${MESES[m]}.</li>`;
   const rs = reemplazos(enMesDe(m)).sort((a, b) => a.f - b.f);
-  if (rs.length) $('reg-v').innerHTML += rs.map(x => `<li><time>${fcorta(x.f)}</time><button data-i="${x.w.n-1}">Reemplazo${x.prog ? ': ' + esc(x.prog) : ''} <span class="muted">· ${DIAS[x.i].toLowerCase()}</span></button></li>`).join('');
+  if (rs.length) $('reg-v').innerHTML += rs.map(x => `<li><time>${fcorta(x.f)}</time><button data-i="${x.w.ix}">Reemplazo${x.prog ? ': ' + esc(x.prog) : ''} <span class="muted">· ${DIAS[x.i].toLowerCase()}</span></button></li>`).join('');
   $('reg-anio').textContent = 'Cada día al aire es un versículo compartido y su reflexión.';
   $('reg-msgs').innerHTML = canalesMes(m);
 }
 
 function informeMes(m) {
-  const enMes = f => f.getMonth() === m && f.getFullYear() === DATA.anio, varios = progs().length > 1;
+  const enMes = f => enPer(f, m), varios = progs().length > 1;
   const porFecha = new Map();
   const cs = cuentasMes(m);
   for (const id of progs()) conProg(id, () => { for (const w of sem) for (let i = 0; i < 7; i++) { const f = fechaDia(w, i); if (!enMes(f)) continue;
@@ -1322,7 +1332,7 @@ function informeMes(m) {
   const prepTxt = cs.map(c => conProg(c.id, () => { const d = datosPrep(m); return d.ws.length ? `${varios ? c.nombre + ': ' : ''}${d.prom} % (al 100 %: ${d.completas} de ${d.ws.length})` : ''; })).filter(Boolean);
   const mes = MESES[m][0].toUpperCase() + MESES[m].slice(1), c1 = cs[0];
   const loc = (get('cfg/firma') || '').trim();
-  return [`INFORME ${mes.toUpperCase()} ${DATA.anio} · Edificando una Cultura`, loc ? `Locutor: ${loc}` : null,
+  return [`INFORME ${mes.toUpperCase()} ${PER[m].a} · Edificando una Cultura`, loc ? `Locutor: ${loc}` : null,
     varios ? `Programas: ${cs.map(c => `${c.nombre} (${resumenDias(c.dias)}${conProg(c.id, () => horarioTxt(cfgPrograma())) ? ', ' + conProg(c.id, () => horarioTxt(cfgPrograma())) : ''})`).join(' · ')}` : (c1.nombre && cfgPrograma().nombre ? `Programa: ${c1.nombre}${horarioTxt(cfgPrograma()) ? ' (' + horarioTxt(cfgPrograma()) + ')' : ''}` : ''), '',
     ...(varios ? [...cs.map(c => `${c.nombre}: ${c.aire} de ${c.total} días al aire${mesEnCurso(m) ? ' hasta hoy' : ''} (${c.pct}%) · ${c.ent} entrevista${c.ent === 1 ? '' : 's'}`),
         `Total: ${cs.reduce((a, c) => a + c.aire, 0)} programas al aire · ${ents.length} entrevista${ents.length === 1 ? '' : 's'}`]
@@ -1335,7 +1345,7 @@ function informeMes(m) {
 }
 
 /* informe de preparación: semanas del mes (cada semana cuenta en el mes de su miércoles) */
-const mesDe = w => fechaDia(w, Math.max(3, w.desde || 0)).getMonth();
+const mesDe = w => perDe(fechaDia(w, Math.max(3, w.desde || 0)));
 const hayDatos = w => listaDe(w).some(it => get(kPrep(w, it))) || [0,1,2,3,4,5,6].some(i => get(key(w, 'aire'+i)));
 const semanasDelMes = m => sem.filter((w, j) => mesDe(w) === m && (j <= semanaHoy() || hayDatos(w)));
 const NIVEL = p => p >= 90 ? ['Excelente', 4] : p >= 70 ? ['Buena', 3] : p >= 40 ? ['Regular', 2] : ['Baja', 1];
@@ -1363,13 +1373,13 @@ function renderInforme(m) {
       <span class="muted" style="font-size:calc(14px*var(--fz,1))">${d.ws.length} semana${d.ws.length > 1 ? 's' : ''} de ${mes}</span></div>
     <div class="inf-tiles">${tile(d.prom + '<small> %</small>', 'Promedio del mes')}${tile(d.completas + '<small>/' + d.ws.length + '</small>', 'Semanas al 100 %')}
       ${tile(d.racha, 'Racha actual (80 %+)')}${tile(d.sin, 'Semanas sin preparar')}</div>
-    <div><h4>Semana a semana</h4><ul class="inf-sem">${d.filas.map(f => `<li><button data-i="${f.w.n-1}"><span class="sn">Sem ${f.w.n}</span>
+    <div><h4>Semana a semana</h4><ul class="inf-sem">${d.filas.map(f => `<li><button data-i="${f.w.ix}"><span class="sn">Sem ${f.w.n}</span>
       <span class="tx">${esc(TEMA_TXT[f.w.tema] || f.w.tema)}<small>${f.de ? `Al aire ${f.aire}/${f.de}` : ''}${f.falta.length && f.pct ? ` · faltó: ${esc(f.falta.slice(0, 2).join(', '))}${f.falta.length > 2 ? '…' : ''}` : ''}</small>
       <span class="barra"><i style="width:${f.pct}%"></i></span></span><span class="pc">${f.pct}%</span></button></li>`).join('')}</ul></div>
     <div><h4>Cumplimiento por tarea</h4><ul class="inf-tareas">${d.tareas.map(t => { const p = Math.round(t.n / t.de * 100);
       return `<li>${esc(t.it.t)}<b>${t.n}/${t.de}</b><span class="barra"><i style="width:${p}%"></i></span></li>`; }).join('')}</ul>
       <p class="muted" style="font-size:calc(14px*var(--fz,1));margin-top:8px">Arriba, las que más se dejan sin hacer.</p></div>
-    <div><h4>Promedio por mes · ${DATA.anio}</h4><div class="inf-anio" id="inf-anio">${anual}</div>
+    <div><h4>Promedio por mes · ${ANIO_TXT}</h4><div class="inf-anio" id="inf-anio" style="--n:${MESES.length}">${anual}</div>
       <p class="muted" style="font-size:calc(14px*var(--fz,1));margin-top:8px">Mejor racha del año: ${d.mejor === 1 ? '1 semana' : d.mejor + ' semanas seguidas'} con 80 % o más.</p></div>`;
   if (progs().length > 1) { const ps = progs().map(id => conProg(id, () => ({id, d: datosPrep(m)})));
     $('inf').insertAdjacentHTML('afterbegin', `<div><h4>Tus programas · ${mes}</h4><ul class="inf-tareas" style="margin-top:8px">${ps.map(x =>
@@ -1381,15 +1391,15 @@ function informePrep(m) {
   const mes = MESES[m][0].toUpperCase() + MESES[m].slice(1);
   const ps = progs().map(id => conProg(id, () => ({id, d: datosPrep(m)}))), con = ps.filter(x => x.d.ws.length);
   const gen = prom(con.map(x => x.d.prom));
-  return [`INFORME DE PREPARACIÓN · ${mes.toUpperCase()} ${DATA.anio} · Edificando una Cultura`,
+  return [`INFORME DE PREPARACIÓN · ${mes.toUpperCase()} ${PER[m].a} · Edificando una Cultura`,
     con.length ? `Promedio general: ${gen} % (${NIVEL(gen)[0].toLowerCase()}) · ${ps.length} programas` : '',
     ...ps.map(x => '\n' + '— '.repeat(12).trim() + '\n' + conProg(x.id, () => informePrep1(m).split('\n').slice(1).join('\n')))].join('\n');
 }
 function informePrep1(m) {
   const d = datosPrep(m), c = cfgPrograma(), mes = MESES[m][0].toUpperCase() + MESES[m].slice(1);
-  if (!d.ws.length) return `INFORME DE PREPARACIÓN · ${mes} ${DATA.anio}\nTodavía no hay semanas para medir.`;
+  if (!d.ws.length) return `INFORME DE PREPARACIÓN · ${mes} ${PER[m].a}\nTodavía no hay semanas para medir.`;
   const pend = d.tareas.filter(t => t.n < t.de).slice(0, 5);
-  return [`INFORME DE PREPARACIÓN · ${mes.toUpperCase()} ${DATA.anio} · Edificando una Cultura`,
+  return [`INFORME DE PREPARACIÓN · ${mes.toUpperCase()} ${PER[m].a} · Edificando una Cultura`,
     c.nombre || progs().length > 1 ? `Programa: ${nombreProg(prog)}` : '', `Días al aire: ${c.dias.map(i => DIAS[i]).join(', ') || 'sin elegir'} · ${c.horas} h`, '',
     `Preparación promedio: ${d.prom} % (${NIVEL(d.prom)[0].toLowerCase()})`,
     `Semanas al 100 %: ${d.completas} de ${d.ws.length} · sin preparar: ${d.sin}`,
@@ -1455,7 +1465,7 @@ ${base}`;
 const resumenDe = w => { const g = w.dias[6].guion;
   return g?.tipo === 'resumen' ? g : {titulo: 'Repaso de la semana', dato: {texto: '', fuente: ''}, ideas: w.subtemas.map(x => x.titulo), accion: ''}; };
 // fechas especiales: ese día la programación acompaña la fecha (versículo y guion propios); la serie sigue al día siguiente
-const ESPECIALES = {'2027-01-01': 'Año Nuevo', '2027-03-26': 'Viernes Santo', '2027-03-28': 'Domingo de Pascua', '2027-12-25': 'Navidad'};
+const ESPECIALES = {'2027-01-01': 'Año Nuevo', '2027-03-26': 'Viernes Santo', '2027-03-28': 'Domingo de Pascua', '2027-12-25': 'Navidad', '2026-12-25': 'Navidad'};
 const especialDe = (w, i) => { const f = fechaDia(w, i); return ESPECIALES[`${f.getFullYear()}-${String(f.getMonth()+1).padStart(2,'0')}-${String(f.getDate()).padStart(2,'0')}`] || ''; };
 function textoDia(w, i, semanal) {
   const d = w.dias[i], g = d.guion, f = fechaDia(w, i).toLocaleDateString('es-PY', {day: 'numeric', month: 'long'});
@@ -1710,7 +1720,7 @@ async function abrirFlyer(w, i, modo) {
   // se guarda mientras escribe y el flyer se rehace medio segundo después de la última tecla (solo con la hoja abierta)
   fi.oninput = () => { set('cfg/firma', fi.value.trim()); clearTimeout(fi._t); fi._t = setTimeout(() => $('flyer').open && abrirFlyer(w, i), 500); };
   fi.onchange = null;
-  const nombre = `versiculo-${DATA.anio}-${String(f.getMonth()+1).padStart(2, '0')}-${String(f.getDate()).padStart(2, '0')}${flyerModo === 'dia' ? '-dia' : ''}.png`;
+  const nombre = `versiculo-${f.getFullYear()}-${String(f.getMonth()+1).padStart(2, '0')}-${String(f.getDate()).padStart(2, '0')}${flyerModo === 'dia' ? '-dia' : ''}.png`;
   $('flyer-img').src = url; $('flyer-bajar').href = url; $('flyer-bajar').download = nombre;
   const share = $('flyer-compartir'); share.hidden = !(navigator.canShare);
   share.onclick = async () => { try { const b = await (await fetch(url)).blob(); const file = new File([b], nombre, {type: 'image/png'});
@@ -1735,13 +1745,13 @@ function datosCSV() {
   const q = v => { const t = String(v ?? ''); return /[",;\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
   for (const id of progs()) conProg(id, () => { const c = cfgPrograma();
     for (const w of sem) { const prep = prepPct(w);
-      for (let i = 0; i < 7; i++) { const f = fechaDia(w, i); if (f > hoyD || f.getFullYear() !== DATA.anio || !diasEn(f).includes(i) || i < (w.desde || 0)) continue;
+      for (let i = 0; i < 7; i++) { const f = fechaDia(w, i); if (f > hoyD || perDe(f) < 0 || !diasEn(f).includes(i) || i < (w.desde || 0)) continue;
         const aire = !!get(key(w, 'aire'+i)), o = msgsDe(w, i);
         filas.push([loc, c.nombre, horarioTxt(c), c.modo, `${f.getFullYear()}-${String(f.getMonth()+1).padStart(2,'0')}-${String(f.getDate()).padStart(2,'0')}`, DIAS[i], w.n, TEMA_TXT[w.tema] || w.tema, w.color,
           aire ? 1 : 0, aire ? modoDe(w, i) : '', get(key(w, 'ent'+i)) ? 1 : 0, '',
           +o.sms || 0, +o.wa || 0, +o.yt || 0, +o.ig || 0, +o.fb || 0, totalMsgs(o), prep]); } } });
   // reemplazos: una fila propia por cada día que el locutor cubrió otro programa (son del locutor, no de uno de sus programas)
-  for (const w of sem) for (let i = 0; i < 7; i++) { const r = get(keyBase(w, 'reem'+i)), f = fechaDia(w, i); if (typeof r !== 'string' || f > hoyD || f.getFullYear() !== DATA.anio) continue;
+  for (const w of sem) for (let i = 0; i < 7; i++) { const r = get(keyBase(w, 'reem'+i)), f = fechaDia(w, i); if (typeof r !== 'string' || f > hoyD || perDe(f) < 0) continue;
     filas.push([loc, r || '(sin indicar)', '', '', `${f.getFullYear()}-${String(f.getMonth()+1).padStart(2,'0')}-${String(f.getDate()).padStart(2,'0')}`, DIAS[i], w.n, TEMA_TXT[w.tema] || w.tema, w.color, 1, '', 0, 'sí', 0, 0, 0, 0, 0, 0, '']); }
   return '\ufeff' + filas.map(f => f.map(q).join(',')).join('\r\n');
 }
@@ -1961,7 +1971,7 @@ $('cal').onclick = e => { const d = $('cal');
 /* hoja de un tema: todas sus semanas, la activa resaltada y las próximas a la vista */
 function abrirTema(t) {
   const hoy = semanaHoy(), lista = sem.filter(s => s.tema === t), color = lista[0].color, pal = PAL[color] || PAL.Lila;
-  const prox = lista.find(s => s.n-1 > hoy && s.n-1 !== cur), pasadas = lista.filter(s => s.n-1 < hoy).length;
+  const prox = lista.find(s => s.ix > hoy && s.ix !== cur), pasadas = lista.filter(s => s.ix < hoy).length;
   // la escena del tema con su propia paleta (ids propios para no chocar con la de la portada)
   const esc2 = escena(t, esClaro() ? diurna(pal) : pal).replace(/id="(g|s|luna)"/g, 'id="hj-$1"').replace(/url\(#(g|s|luna)\)/g, 'url(#hj-$1)');
   const d = $('hoja'); d.style.cssText = `--hm:${pal.mid};--ht:${pal.h3}`;
@@ -1969,7 +1979,7 @@ function abrirTema(t) {
       <button id="hoja-x" aria-label="Cerrar">×</button>
       <div class="hoja-tit"><span class="ic">${icono(t)}</span><div><h2 id="hoja-t">${esc(TEMA_TXT[t] || t)}</h2>
         <p>${lista.length} semanas · ${esc(color.toLowerCase())}${pasadas ? ` · ${pasadas} ya ${pasadas === 1 ? 'pasó' : 'pasaron'}` : ''}</p></div></div></div>
-    <ol>${lista.map(s => { const i = s.n-1, ini = dateOf(s.inicio), fin = new Date(ini); fin.setDate(fin.getDate()+6);
+    <ol>${lista.map(s => { const i = s.ix, ini = dateOf(s.inicio), fin = new Date(ini); fin.setDate(fin.getDate()+6);
       const cls = i === cur ? 'activa' : s === prox ? 'prox' : i < hoy ? 'pasada' : '';
       const tag = i === cur ? (i === hoy ? 'Esta semana' : 'Viendo') : i === hoy ? 'Esta semana' : s === prox ? 'Próxima' : i < hoy ? 'Pasada' : '';
       return `<li class="${cls}"><button data-i="${i}"><span class="num" style="--c:${PAL[s.color].sw}" aria-label="Semana ${s.n}">${s.n}</span>
@@ -2057,7 +2067,7 @@ $('mes').onchange = e => { renderRegistro(+e.target.value); renderInforme(+e.tar
 $('copiar-ia').onclick = () => copiar(promptSemana(sem[cur]));
 $('copiar-informe').onclick = () => copiar(informeMes(+$('mes').value));
 $('bajar-datos').onclick = () => { const loc = ((get('cfg/firma') || 'locutor').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-')) || 'locutor';
-  bajarArchivo(`mensajero-${DATA.anio}-${loc}.csv`, new Blob([datosCSV()], {type: 'text/csv;charset=utf-8'})); };
+  bajarArchivo(`mensajero-${ANIO_TXT}-${loc}.csv`, new Blob([datosCSV()], {type: 'text/csv;charset=utf-8'})); };
 $('copiar-prep').onclick = () => copiar(informePrep(+$('mes').value));
 $('inf').onclick = e => { const m = e.target.closest('[data-mes]'); if (m) return renderInforme(+m.dataset.mes);
   const b = e.target.closest('button[data-i]'); if (b) { ir(+b.dataset.i); scrollTo({top: 0, behavior: 'smooth'}); } };
@@ -2106,7 +2116,7 @@ $('q').oninput = e => {
     const n = norm(t), at = n.indexOf(q); if (at < 0) continue;
     const a = Math.max(0, at-40), frag = t.slice(a, at+q.length+60);
     const hl = esc(frag.slice(0, at-a)) + '<mark>' + esc(frag.slice(at-a, at-a+q.length)) + '</mark>' + esc(frag.slice(at-a+q.length));
-    out.push(`<li><button data-i="${w.n-1}"><b>Sem ${w.n} · ${esc(w.enfoque)}</b> — ${tipo}: ${a ? '…' : ''}${hl}…</button></li>`);
+    out.push(`<li><button data-i="${w.ix}"><b>Sem ${w.n} · ${esc(w.enfoque)}</b> — ${tipo}: ${a ? '…' : ''}${hl}…</button></li>`);
     if (out.length >= 30) break;
   }
   $('res').innerHTML = out.join('') || '<li class="muted">Sin resultados</li>';

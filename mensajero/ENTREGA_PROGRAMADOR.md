@@ -253,6 +253,29 @@ La versión de producción se acepta cuando **`node tests/humo.cjs` pasa los 89 
 - **En producción:** con la sincronización, el panel lee directo del servidor y no hacen falta los archivos; los umbrales de «Para mirar» conviene dejarlos configurables por coordinación.
 - **Informe del mes:** ahora dice el nombre del locutor y el horario de cada programa; en el mes en curso cuenta solo los días que ya pasaron («hasta hoy»).
 
+## 10 quater. Diciembre 2026 para practicar (dic 2026)
+
+Para que los locutores practiquen desde el 1 de diciembre hay dos versiones. Las dos salen de la misma app y no hay que tocar el código:
+
+- **A · `public/diciembre-2026-y-2027.html`:** las semanas 49 a 52 de 2026 y, a continuación, las 53 semanas de 2027 (57 en total). Es la versión para dejar instalada: el 3 de enero sigue sola con la serie 2027.
+- **B · `public/practica-diciembre-2026.html`:** solo las semanas 49 a 52 de 2026, para practicar. Muestra únicamente los 4 temas de diciembre.
+- **Contenido:** `content/diciembre_2026.json`, generado por `tools/diciembre_2026.py`. Tiene el mismo formato que una semana de 2027 y además el campo `anio: 2026`.
+  - Los versículos (RVC) y las frases célebres de las semanas 50 a 52 se toman por referencia de los ya verificados en 2027.
+  - La semana 49 viene de su documento semanal.
+  - Los enfoques de las semanas 51 («Cerrar el año como líder») y 52 («Navidad en familia») son propuestas a confirmar con Richarh.
+- **Armado:** `python3 tools/diciembre_2026.py && python3 tools/build_practica.py`. El script reemplaza el bloque DATA de `index.html` y cambia el título.
+- **Las marcas no se pierden:** las claves usan el año de cada semana (`2026/w49/…`). Lo que un locutor marque en la práctica se ve igual en la versión A, y no choca con las semanas 49 a 52 de 2027.
+- **Cambios en la app (sirven también para 2027 sola):**
+  - `keyBase` usa `w.anio`.
+  - Los meses son periodos año+mes (`PER`, `perDe`, `enPer`) y el selector de mes muestra el año.
+  - Los botones de semana usan su posición (`w.ix`), no `n-1`.
+  - La fila de íconos muestra solo los temas que tienen semanas.
+  - Se agregó la Navidad de 2026 a `ESPECIALES`.
+  - Los campos opcionales `DATA.titulo` y `DATA.arranca` cambian los textos «La serie 2027» y «El año arranca».
+- **Panel del director:** si llegan planillas de 2026 y de 2027 aparece un selector de año, y se mira un año a la vez. La semana 53 cuenta en 2027 aunque termine el 1 de enero de 2028.
+- **Sin contenido:** del domingo 27 al jueves 31 de diciembre. En la versión A, la semana 1 de 2027 empieza el viernes 1 de enero, igual que en el calendario impreso.
+- **Prueba de humo:** 10 controles nuevos para las dos versiones (99 en total).
+
 ## 11. Decisiones pendientes (no son del programador, pero lo afectan)
 
 1. **Versículos:** resuelto el 23 oct 2026. Los 18 cambios están aplicados con `tools/versiculos_aplicados_2027.py`, que también reescribe el guion de esos días. Todos los textos están cotejados con la RVC publicada por las Sociedades Bíblicas Unidas (bible.com, versión 146, y sbuec.org).
@@ -284,6 +307,8 @@ La versión de producción se acepta cuando **`node tests/humo.cjs` pasa los 89 
 | Archivo | Para qué |
 |---|---|
 | `public/index.html` | Prototipo completo (contenido incrustado) |
+| `public/practica-diciembre-2026.html`, `public/diciembre-2026-y-2027.html` | Versiones con diciembre 2026 para practicar (§10 quater) |
+| `content/diciembre_2026.json`, `tools/diciembre_2026.py`, `tools/build_practica.py` | Contenido de diciembre 2026 y armado de las dos versiones |
 | `public/coordinacion.html` | Panel de coordinación del director (prototipo con CSV; §10 ter) |
 | `public/sw.js`, `public/manifest.webmanifest`, `public/images/` | PWA e imágenes |
 | `content/planillas/Mensajero_TemasMacro_2027.xlsx` | Fuente de verdad del contenido |

@@ -83,6 +83,7 @@ thead th[aria-sort="ascending"]::after{content:" ↑"}
   <div class="barra">
     <label class="boton prim" for="arch">Cargar archivos de locutores</label><input type="file" id="arch" accept=".csv,text/csv" multiple hidden>
     <button id="ejemplo">Ver ejemplo (12 locutores)</button>
+    <select id="anio" aria-label="Año" hidden></select>
     <select id="mes" aria-label="Período"></select>
     <button id="bajar" hidden>Descargar consolidado</button>
   </div>
@@ -135,12 +136,18 @@ function parseCSV(t) {
 const num = v => +v || 0;
 // «de 07:20 a 08:30» → «07:20 – 08:30» (en la planilla viene con palabras; en el panel, solo las horas)
 const horaCorta = t => { const m = /(\d{1,2}:\d{2})\D+(\d{1,2}:\d{2})/.exec(t || ''); return m ? `${m[1]} – ${m[2]}` : (t || ''); };
-function normalizar(r) { const o = {...r}; for (const k of ['al_aire','entrevista','sms','whatsapp','youtube','instagram','facebook','mensajes','preparacion_semana','semana']) o[k] = num(r[k]); o.mes = +r.fecha.slice(5, 7) - 1; return o; }
+function normalizar(r) { const o = {...r}; for (const k of ['al_aire','entrevista','sms','whatsapp','youtube','instagram','facebook','mensajes','preparacion_semana','semana']) o[k] = num(r[k]); o.mes = +r.fecha.slice(5, 7) - 1;
+  o.anio = +r.fecha.slice(0, 4) - (o.mes === 0 && o.semana >= 50 ? 1 : 0); return o; }   // año de la serie (la semana 53 termina el 1 de enero)
+// un año a la vez: si llegan datos de la práctica de diciembre 2026 y de 2027, se elige cuál ver
+let todas = [];
+function armarAnios() { const as = [...new Set(todas.map(f => f.anio))].sort(), act = +$('anio').value;
+  $('anio').innerHTML = as.map(a => `<option>${a}</option>`).join(''); $('anio').hidden = as.length < 2;
+  $('anio').value = String(as.includes(act) ? act : as[as.length - 1]); filas = todas.filter(f => f.anio === +$('anio').value); }
 
 async function cargar(files) {
   for (const f of files) { const rs = parseCSV(await f.text()).map(normalizar); if (!rs.length) continue;
     porArchivo.set(rs[0].locutor || f.name, rs); }
-  filas = [...porArchivo.values()].flat(); armarMeses(); pintar();
+  todas = [...porArchivo.values()].flat(); armarAnios(); armarMeses(); pintar();
 }
 
 /* ejemplo: 12 locutores ficticios, 15 programas, del 1 de enero al 20 de diciembre de 2027 */
@@ -171,7 +178,7 @@ function ejemplo() {
   const sueltos = [['Carmen Duarte', 'Despertar'], ['Ana Gómez', 'Café y Palabra'], ['Laura Villalba', 'Mujer Hoy'], ['Pedro Ramírez', 'Deporte Total'], ['Juan Pérez', 'Raíces'], ['María López', 'Salud y Vida']];
   for (let k = 0; k < 26; k++) { const [q, pr] = sueltos[Math.floor(r() * sueltos.length)]; const f = new Date(2027, Math.floor(r() * 12), 1 + Math.floor(r() * 27)); if (f <= fin && f.getDay() !== 0) filas.push(fila0(q, pr, f)); }
   porArchivo = new Map(L.map(([loc]) => [loc, filas.filter(x => x.locutor === loc)]));
-  armarMeses(); pintar(); $('archivos').textContent = 'Ejemplo con datos inventados: 12 locutores y 15 programas, del 1 de enero al 20 de diciembre.';
+  todas = filas; armarAnios(); armarMeses(); pintar(); $('archivos').textContent = 'Ejemplo con datos inventados: 12 locutores y 15 programas, del 1 de enero al 20 de diciembre.';
 }
 
 function armarMeses() {
@@ -268,15 +275,16 @@ function pintar() {
 $('arch').onchange = e => cargar(e.target.files);
 $('ejemplo').onclick = ejemplo;
 $('mes').onchange = pintar;
+$('anio').onchange = () => { filas = todas.filter(f => f.anio === +$('anio').value); armarMeses(); pintar(); };
 $('tabla').onclick = e => { const th = e.target.closest('th[data-col]'); if (!th) return; const c = th.dataset.col; orden = {col: c, asc: orden.col === c ? !orden.asc : ['locutor','programa','horario'].includes(c)}; pintar(); };
 const zona = document.body;
 zona.addEventListener('dragover', e => { e.preventDefault(); $('vacio').classList.add('sobre'); });
 zona.addEventListener('dragleave', () => $('vacio').classList.remove('sobre'));
 zona.addEventListener('drop', e => { e.preventDefault(); $('vacio').classList.remove('sobre'); cargar([...e.dataTransfer.files].filter(f => /\.csv$/i.test(f.name))); });
-$('bajar').onclick = async () => { const cab = Object.keys(filas[0]).filter(k => k !== 'mes');
+$('bajar').onclick = async () => { const cab = Object.keys(filas[0]).filter(k => k !== 'mes' && k !== 'anio');
   const q = v => { const t = String(v ?? ''); return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
   const csv = '\ufeff' + [cab, ...filas.map(f => cab.map(k => f[k]))].map(r => r.map(q).join(',')).join('\r\n');
-  const blob = new Blob([csv], {type: 'text/csv;charset=utf-8'}), nombre = 'mensajero-2027-consolidado.csv';
+  const blob = new Blob([csv], {type: 'text/csv;charset=utf-8'}), nombre = `mensajero-${filas[0].anio}-consolidado.csv`;
   // dentro del visor de claude.ai la descarga pasa por su capacidad «downloads»; en el servidor, un enlace común
   if (window.claude?.use) { const dl = await window.claude.use('downloads').catch(() => null); if (dl) { try { await dl.save({filename: nombre, data: blob}); } catch {} return; } }
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nombre; a.click(); };

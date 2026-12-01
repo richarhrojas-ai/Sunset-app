@@ -7,11 +7,12 @@ const URL = 'file://' + path.resolve(__dirname, '../public/index.html');
 let fallas = 0;
 const ok = (cond, msg) => { console.log(`${cond ? 'ok   ' : 'FALLA'} ${msg}`); if (!cond) fallas++; };
 
-async function abrir(b, {w = 390, h = 844, fecha = '2027-03-03T10:00:00'} = {}) {
+async function abrir(b, {w = 390, h = 844, fecha = '2027-03-03T10:00:00', url = URL, datos = null} = {}) {
   const p = await b.newPage({viewport: {width: w, height: h}});
   p.errores = []; p.on('pageerror', e => p.errores.push(e.message));
+  if (datos) await p.addInitScript(x => { if (!sessionStorage.d) { sessionStorage.d = 1; localStorage.setItem('mensajero:entries', x); } }, JSON.stringify(datos));
   await p.clock.install({time: new Date(fecha)});
-  await p.goto(URL); await p.waitForTimeout(300);
+  await p.goto(url); await p.waitForTimeout(300);
   return p;
 }
 // completa «Mi programa» (nombre del locutor, del programa, horario y días) y toca «Listo»
@@ -255,6 +256,36 @@ const cerrarCopia = p => p.evaluate(() => document.getElementById('copia').close
   // ── antes del año ──
   p = await abrir(b, {fecha: '2026-12-20T10:00:00'});
   ok((await p.textContent('#h-tema')).length > 0 && p.errores.length === 0, 'antes del 3 de enero de 2027 abre la semana 1 sin errores');
+  await p.close();
+
+  // ── versiones de práctica: diciembre 2026 sola, y diciembre 2026 + 2027 ──
+  const DIC = 'file://' + path.resolve(__dirname, '../public/practica-diciembre-2026.html'), AMBAS = 'file://' + path.resolve(__dirname, '../public/diciembre-2026-y-2027.html');
+  const datosDe = f => JSON.parse(require('fs').readFileSync(f.slice(7), 'utf8').match(/\/\*DATA\*\/(.*?)\/\*\/DATA\*\//s)[1]);
+  const dd = datosDe(DIC);
+  ok(dd.semanas.length === 4 && dd.semanas.every(w => w.anio === 2026 && w.dias.length === 7 && w.subtemas.length === 3 && w.dias.every((d, i) => d.ref && d.texto && d.puntos.length === 3 && d.deporte && (i === 0 ? d.guion === null : d.guion?.titulo && d.guion.dato?.fuente))),
+    'práctica: 4 semanas de diciembre 2026 completas (versículo, puntos, guion con dato y fuente)');
+  ok(datosDe(AMBAS).semanas.length === 57, 'diciembre + 2027: 4 semanas de diciembre y las 53 de 2027');
+  const marca = {'2026/w49/aire2': {v: true, t: 1}, 'cfg/firma': {v: 'Juan Pérez', t: 1}, 'cfg/programa': {v: {nombre: 'Prueba', desde: '07:00', hasta: '08:00', modo: 'vivo', dias: [1,2,3,4,5]}, t: 1}};
+  p = await abrir(b, {url: DIC, fecha: '2026-12-01T10:00:00', datos: marca});
+  ok((await p.textContent('#h-meta')).includes('Semana 49') && await p.$$eval('#temas button', x => x.length) === 4 && await p.$$eval('#mes option', x => x.length) === 2,
+    'práctica el 1 de diciembre: semana 49, solo los 4 temas de diciembre y los meses que cubre');
+  for (let i = 0; i < 4; i++) { await p.evaluate(i => document.querySelector(`#anio button[data-i="${i}"]`).click(), i); await p.waitForTimeout(60); }
+  await p.evaluate(() => { document.getElementById('mes').value = 1; document.getElementById('mes').dispatchEvent(new Event('change')); });
+  ok((await p.textContent('#reg-v')).includes('Martes'), 'práctica: lo marcado se guarda como 2026/w49 y aparece en el registro de diciembre');
+  ok(p.errores.length === 0, 'práctica sin errores de JavaScript' + (p.errores.length ? ' → ' + p.errores.join(' | ') : ''));
+  await p.close();
+  p = await abrir(b, {url: DIC, fecha: '2026-12-25T10:00:00'});
+  ok((await p.textContent('#h-meta')).includes('Semana 52') && (await p.textContent('#h-tema')).includes('Familia'), 'práctica en Navidad: semana 52, Familia');
+  await p.close();
+  p = await abrir(b, {url: AMBAS, fecha: '2026-12-24T10:00:00', datos: marca});
+  ok((await p.textContent('#h-meta')).includes('Semana 52') && await p.$$eval('#anio button', x => x.length) === 57, 'diciembre + 2027 en Nochebuena: semana 52 de 2026, con las 57 semanas');
+  await p.evaluate(() => { document.getElementById('mes').value = 1; document.getElementById('mes').dispatchEvent(new Event('change')); });
+  ok((await p.textContent('#reg-v')).includes('Martes'), 'diciembre + 2027: lee las marcas hechas en la práctica');
+  await p.click('#next'); await p.waitForTimeout(150);
+  ok((await p.textContent('#h-meta')).includes('Semana 1') && p.errores.length === 0, 'diciembre + 2027: de la semana 52 pasa a la semana 1 de 2027 sin errores');
+  await p.close();
+  p = await abrir(b, {url: AMBAS, fecha: '2027-02-10T10:00:00'});
+  ok((await p.textContent('#h-meta')).includes('Semana 7') && p.errores.length === 0, 'diciembre + 2027 en febrero de 2027: semana 7, como la app 2027');
   await p.close();
 
   await b.close();
