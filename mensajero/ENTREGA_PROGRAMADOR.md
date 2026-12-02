@@ -262,7 +262,7 @@ Para que los locutores practiquen desde el 1 de diciembre hay dos versiones. Las
 - **Contenido:** `content/diciembre_2026.json`, generado por `tools/diciembre_2026.py`. Tiene el mismo formato que una semana de 2027 y además el campo `anio: 2026`.
   - Los versículos (RVC) y las frases célebres de las semanas 50 a 52 se toman por referencia de los ya verificados en 2027.
   - La semana 49 viene de su documento semanal.
-  - Los enfoques de las semanas 51 («Cerrar el año como líder») y 52 («Navidad en familia») son propuestas a confirmar con Richarh.
+  - Los enfoques de las semanas 51 («Cerrar el año como líder») y 52 («Navidad en familia») fueron propuestos y Richarh los confirmó el 2 de diciembre de 2026.
 - **Armado:** `python3 tools/diciembre_2026.py && python3 tools/build_practica.py`. El script reemplaza el bloque DATA de `index.html` y cambia el título.
 - **Las marcas no se pierden:** las claves usan el año de cada semana (`2026/w49/…`). Lo que un locutor marque en la práctica se ve igual en la versión A, y no choca con las semanas 49 a 52 de 2027.
 - **Cambios en la app (sirven también para 2027 sola):**

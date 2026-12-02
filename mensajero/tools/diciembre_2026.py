@@ -1,6 +1,6 @@
 # Diciembre 2026 para practicar: semanas 49 a 52 de la serie 2026, en el mismo formato que la app 2027.
 # Semana 49: del documento semanal (Drive, «Mensajero_Semana49_Amarillo_Salud_Ejercicios.docx», 27 nov 2026).
-# Semanas 50 a 52: temas y equipo de Asana («Calendario Semanal - 2026»); enfoques de 51 y 52 propuestos (a confirmar).
+# Semanas 50 a 52: temas y equipo de Asana («Calendario Semanal - 2026»); enfoques de 51 y 52 propuestos y confirmados por Richarh (2 dic 2026).
 # Versículos y frases célebres de las semanas 50 a 52: se toman por su referencia de los ya verificados de la serie 2027 (RVC),
 # así no entra ningún texto bíblico sin cotejar. Uso: python3 tools/diciembre_2026.py → content/diciembre_2026.json
 import json, re
@@ -527,6 +527,6 @@ FUENTES_FRASES = {
 }
 
 out = ROOT / 'content' / 'diciembre_2026.json'
-out.write_text(json.dumps({'_nota': 'Diciembre 2026 para practicar (semanas 49 a 52 de la serie 2026). Generado por tools/diciembre_2026.py. Enfoques de las semanas 51 y 52 propuestos, a confirmar.',
+out.write_text(json.dumps({'_nota': 'Diciembre 2026 para practicar (semanas 49 a 52 de la serie 2026). Generado por tools/diciembre_2026.py. Enfoques de las semanas 51 y 52 confirmados por Richarh el 2 de diciembre de 2026.',
                            'semanas': SEMANAS, 'frases_fuentes': FUENTES_FRASES}, ensure_ascii=False, indent=1), encoding='utf-8')
 print(f'{len(SEMANAS)} semanas → {out.relative_to(ROOT)}')
