@@ -1,4 +1,4 @@
-# Diciembre 2026 para practicar: semanas 49 a 52 de la serie 2026, en el mismo formato que la app 2027.
+# Diciembre 2026 para practicar: semanas 49 a 53 de la serie 2026 (la 53, del 27 dic al 2 ene, coincide con la semana 1 de 2027), en el mismo formato que la app 2027.
 # Semana 49: del documento semanal (Drive, «Mensajero_Semana49_Amarillo_Salud_Ejercicios.docx», 27 nov 2026).
 # Semanas 50 a 52: temas y equipo de Asana («Calendario Semanal - 2026»); enfoques de 51 y 52 propuestos y confirmados por Richarh (2 dic 2026).
 # Versículos y frases célebres de las semanas 50 a 52: se toman por su referencia de los ya verificados de la serie 2027 (RVC),
@@ -520,6 +520,86 @@ SEMANAS.append({
                     'Antes de Año Nuevo, invitá a alguien que esté solo a compartir una comida, y dale gracias a Dios en familia por el año que termina.')),
     ]})
 
+# ───────────── Semana 53 · Finanzas · Cerrar el año y empezar con orden (27 dic 2026 – 2 ene 2027) ─────────────
+# Es la misma semana del calendario que la semana 1 de 2027 (Asana: «Semana 1 - Finanzas», 27 dic – 2 ene), que en la app 2027
+# solo tiene viernes 1 y sábado 2. Aquí va completa: domingo a jueves nuevos; viernes y sábado, iguales a la semana 1 de 2027.
+W1 = D27['semanas'][0]
+assert W1['n'] == 1 and W1['inicio'] == '2026-12-27'
+st53 = json.loads(json.dumps(W1['subtemas'], ensure_ascii=False))
+st53[0]['nota'] = 'Lunes 28 y martes 29. Evitar presentar la gratitud como una fórmula para recibir más. Pregunta para la audiencia: ¿por qué le das gracias a Dios este año?'
+st53[1]['nota'] = 'Miércoles 30 y jueves 31 (último día del año). Buen momento para invitar a la familia a planificar junta. No prometer que todo plan saldrá bien.'
+SEMANAS.append({
+    'n': 53, 'anio': 2026, 'inicio': '2026-12-27', 'color': W1['color'], 'tema': W1['tema'], 'ronda': 0,
+    'enfoque': W1['enfoque'], 'valor': W1['valor'], 'programa': W1['programa'], 'locutor': W1['locutor'],
+    'subtemas': st53, 'historia': W1['historia'], 'marco': W1['marco'],
+    'dias': [
+        dia('1 Tesalonicenses 5:16-18', V('1 Tesalonicenses 5:16-18'),
+            ['Dar gracias en todo', 'También por lo que costó', 'La gratitud ordena el corazón'],
+            'Al final del campeonato se saluda a todos, también al rival que nos ganó. Da gracias en todo.'),
+        dia('Salmo 103:2-3', V('Salmo 103:2-3'),
+            ['No olvidar sus beneficios', 'Hacer memoria del año', 'Gratitud antes que cuentas'],
+            'El equipo que repasa sus buenas jugadas entra con confianza. No olvides ninguna de sus bendiciones.',
+            g('No olvides sus bendiciones',
+              'El Salmo 103 lleva el título «Salmo de David» y empieza y termina con la misma frase: «Bendice, alma mía, al Señor».',
+              'Salmo 103:1 y 103:22',
+              [('David le habla a su propia alma: «no olvides». La gratitud se pierde si no se hace memoria a propósito.',
+                'Llegar al fin de año recordando solo lo que salió mal.',
+                'Hoy escribí cinco bendiciones de este año, con fecha si te acordás.'),
+               ('Dar gracias también por lo que no faltó: el pan de cada día, el trabajo, la salud, la familia.',
+                'Dar por sentado lo que se tuvo todo el año.',
+                'En la cena, que cada uno diga una cosa que no le faltó este año.'),
+               ('Antes de mirar las cuentas, mirar lo recibido. Un corazón agradecido decide mejor sobre el dinero.',
+                'Encarar las cuentas de fin de año con angustia o con culpa.',
+                'Antes de revisar tus gastos, hacé una oración corta de gratitud.')])),
+        dia('Proverbios 27:23-24', V('Proverbios 27:23-24'),
+            ['Conocer el estado de lo que tenemos', 'Repasar cómo terminó el año', 'Lo material no dura para siempre'],
+            'Después del último partido se miran las estadísticas. Conocé el estado de tus cuentas antes de empezar.',
+            g('Conocer el estado de tus ovejas',
+              'En una encuesta de Gallup en Estados Unidos, solo uno de cada tres adultos (32 %) dijo preparar cada mes un presupuesto detallado de sus ingresos y gastos.',
+              'Gallup, abril de 2013',
+              [('El proverbio pide conocer bien el estado de lo que tenemos. Cerrar el año es buen momento para mirar las cuentas con calma.',
+                'No saber cuánto se gastó ni cuánto se debe.',
+                'Anotá hoy tus deudas y cuotas pendientes, con el monto de cada mes.'),
+               ('Las fiestas suelen dejar gastos que llegan todos juntos en enero.',
+                'Llegar a enero sin saber cuánto se pagará de tarjeta y cuotas.',
+                'Sumá lo que gastaste en las fiestas con tarjeta o en cuotas.'),
+               ('«Las riquezas no duran para siempre»: lo que tenemos es para administrarlo con cuidado, no para darlo por seguro.',
+                'Gastar como si el ingreso de diciembre se repitiera todos los meses.',
+                'Separá una parte del aguinaldo, si lo recibiste, para los gastos de enero.')])),
+        dia('Proverbios 16:9', V('Proverbios 16:9'),
+            ['Planificar con humildad', 'El Señor corrige el rumbo', 'Metas claras y pocas'],
+            'El técnico arma el plan, pero en la cancha se ajusta. Planificá, y dejá que Dios corrija el rumbo.',
+            g('Planificar con Dios',
+              'Una revisión de 94 pruebas, con más de 8.000 participantes, encontró que decidir de antemano cuándo, dónde y cómo se va a dar un paso aumenta bastante la probabilidad de cumplir una meta.',
+              'Gollwitzer y Sheeran, Advances in Experimental Social Psychology, 2006',
+              [('El corazón hace sus planes y el Señor corrige el rumbo. Planificar no es desconfiar de Dios: es administrar con sabiduría.',
+                'Empezar el año sin ningún plan, esperando a ver qué pasa.',
+                'Elegí una sola meta de dinero para el año que viene.'),
+               ('Una meta se cumple mejor cuando se decide cuándo, dónde y cómo se dará el primer paso.',
+                'Metas como «este año voy a ahorrar», sin pasos concretos.',
+                'A tu meta agregale el primer paso: qué día de enero y cuánto.'),
+               ('Planificar en familia evita sorpresas y une las decisiones.',
+                'Que cada uno en la casa gaste por su lado sin hablarlo.',
+                'Proponé una charla familiar sobre las metas del año que viene.')])),
+        dia('Habacuc 2:2', V('Habacuc 2:2'),
+            ['Escribir la visión', 'Que se pueda leer de corrido', 'Cerrar el año con un plan claro'],
+            'El último entrenamiento del año se termina con la pizarra escrita para el próximo. Escribí la visión.',
+            g('Escribí la visión',
+              'Un análisis de 138 estudios encontró que registrar el propio avance ayuda a alcanzar las metas, sobre todo cuando se anota o se cuenta a otros.',
+              'Harkin y otros, Psychological Bulletin, 2016',
+              [('Dios le pide a Habacuc que escriba la visión, clara, para que se pueda leer de corrido. Lo que se escribe se recuerda.',
+                'Propósitos de Año Nuevo que solo quedan en palabras.',
+                'Hoy, último día del año, escribí tu meta en un papel y pegala donde la veas.'),
+               ('La meta escrita sirve si se revisa. Anotar el avance ayuda a seguir.',
+                'Olvidarse de la meta a las pocas semanas.',
+                'Marcá en el calendario un día de febrero para revisar cómo vas.'),
+               ('Fin de año se celebra con alegría, pero sin comprometer el año que empieza.',
+                'Gastar de más esta noche y arrancar enero endeudado.',
+                'Celebrá con lo que tenés y agradecé a Dios con tu familia antes de las doce.')])),
+        W1['dias'][5],
+        W1['dias'][6],
+    ]})
+
 FUENTES_FRASES = {
     'John Wesley': 'Medicina primitiva, prefacio, 1747, trad. libre',
     'Thomas Jefferson': 'Carta a Peter Carr, 1785, trad. libre',
@@ -527,6 +607,6 @@ FUENTES_FRASES = {
 }
 
 out = ROOT / 'content' / 'diciembre_2026.json'
-out.write_text(json.dumps({'_nota': 'Diciembre 2026 para practicar (semanas 49 a 52 de la serie 2026). Generado por tools/diciembre_2026.py. Enfoques de las semanas 51 y 52 confirmados por Richarh el 2 de diciembre de 2026.',
+out.write_text(json.dumps({'_nota': 'Diciembre 2026 para practicar (semanas 49 a 53 de la serie 2026; la 53 va del 27 de diciembre al 2 de enero). Generado por tools/diciembre_2026.py. Enfoques de las semanas 51 y 52 confirmados por Richarh el 2 de diciembre de 2026.',
                            'semanas': SEMANAS, 'frases_fuentes': FUENTES_FRASES}, ensure_ascii=False, indent=1), encoding='utf-8')
 print(f'{len(SEMANAS)} semanas → {out.relative_to(ROOT)}')

@@ -1,5 +1,5 @@
 {
- "_nota": "Diciembre 2026 para practicar (semanas 49 a 52 de la serie 2026). Generado por tools/diciembre_2026.py. Enfoques de las semanas 51 y 52 confirmados por Richarh el 2 de diciembre de 2026.",
+ "_nota": "Diciembre 2026 para practicar (semanas 49 a 53 de la serie 2026; la 53 va del 27 de diciembre al 2 de enero). Generado por tools/diciembre_2026.py. Enfoques de las semanas 51 y 52 confirmados por Richarh el 2 de diciembre de 2026.",
  "semanas": [
   {
    "n": 49,
@@ -1074,6 +1074,268 @@
       "accion": "Antes de Año Nuevo, invitá a alguien que esté solo a compartir una comida, y dale gracias a Dios en familia por el año que termina."
      },
      "deporte": "El equipo grande hace lugar al que llega nuevo. Hagamos bien a todos, empezando por casa."
+    }
+   ]
+  },
+  {
+   "n": 53,
+   "anio": 2026,
+   "inicio": "2026-12-27",
+   "color": "Azul",
+   "tema": "Finanzas",
+   "ronda": 0,
+   "enfoque": "Empezar el año con las cuentas en orden",
+   "valor": "Integridad",
+   "programa": "El Impulso",
+   "locutor": "Nery Cristaldo",
+   "subtemas": [
+    {
+     "titulo": "Dar gracias por el año que pasó",
+     "desarrollo": "Antes de hacer planes, conviene mirar atrás con gratitud. Reconocer lo que Dios proveyó el año anterior, aun en los meses difíciles, cambia la manera de encarar las cuentas del año nuevo.",
+     "nota": "Lunes 28 y martes 29. Evitar presentar la gratitud como una fórmula para recibir más. Pregunta para la audiencia: ¿por qué le das gracias a Dios este año?",
+     "frase": {
+      "texto": "La gratitud no es solo la mayor de las virtudes, sino la madre de todas las demás.",
+      "autor": "Cicerón"
+     }
+    },
+    {
+     "titulo": "Planificar el año con Dios",
+     "desarrollo": "Planificar no es desconfiar de Dios ni querer controlar el futuro: es administrar con sabiduría lo que Él confía, sabiendo que es Él quien dirige los pasos.",
+     "nota": "Miércoles 30 y jueves 31 (último día del año). Buen momento para invitar a la familia a planificar junta. No prometer que todo plan saldrá bien.",
+     "frase": {
+      "texto": "Los planes no valen nada; planificar lo es todo.",
+      "autor": "Dwight D. Eisenhower"
+     }
+    },
+    {
+     "titulo": "Empezar el año con las cuentas en orden",
+     "desarrollo": "Enero llega con los gastos de las fiestas, las cuotas y la vuelta a clases. Empezar el año sabiendo cuánto se debe y eligiendo una meta clara ayuda a no arrastrar el desorden todo el año.",
+     "nota": "Es el 1 de enero, feriado: tono festivo y esperanzador. Nada de culpa por lo gastado en las fiestas; el mensaje es empezar con orden.",
+     "frase": {
+      "texto": "No es pobre el que tiene poco, sino el que desea más.",
+      "autor": "Séneca"
+     }
+    }
+   ],
+   "historia": "Un matrimonio joven terminó diciembre con la billetera vacía y varias cuotas por pagar. El 1 de enero, en vez de lamentarse, se sentaron a la mesa con un cuaderno: anotaron lo que debían, dieron gracias por lo que no les había faltado y eligieron una sola meta para el año. Un año después, ese cuaderno seguía en el mismo cajón, lleno de anotaciones.",
+   "marco": {
+    "historiaTitulo": "Israel frente al Jordán: un camino nuevo (Josué 3:1-17)",
+    "historia": "Después de cuarenta años en el desierto, el pueblo de Israel acampó a orillas del Jordán. Los oficiales recorrieron el campamento con una indicación clara: cuando vieran el arca del pacto en marcha, debían seguirla a cierta distancia, para saber por dónde ir, porque nunca antes habían pasado por ese camino (Josué 3:3-4). Josué pidió al pueblo que se preparara, porque al día siguiente el Señor haría maravillas entre ellos (3:5). Cuando los sacerdotes pusieron los pies en el agua, el río se detuvo y todo el pueblo cruzó en seco. Fue un comienzo nuevo, con preparación del pueblo y con Dios marcando el rumbo.",
+    "teorico": "Las personas tienden a encarar metas nuevas en fechas que marcan un comienzo, como el inicio de una semana, de un mes o de un año. Los investigadores llamaron a este fenómeno «efecto del nuevo comienzo»: esas fechas ayudan a separar los errores pasados de los planes futuros.",
+    "fuente": "Dai, H., Milkman, K. L. y Riis, J., «The Fresh Start Effect: Temporal Landmarks Motivate Aspirational Behavior», Management Science 60(10), 2014",
+    "claves": [
+     "Josué 3:4 - ustedes nunca antes han pasado por este camino",
+     "Salmos 65:11 - Dios engalana el año con su bondad",
+     "Salmos 37:5 - poner el camino en las manos del Señor"
+    ],
+    "contexto": "Josué 3 narra el cruce del Jordán, el paso del desierto a la tierra prometida. El pueblo no conocía el camino, pero tenía una guía clara y una preparación previa.",
+    "conexion": "Empezar el año es entrar en un camino que no conocemos. La fe no reemplaza la preparación: la acompaña. Ordenar las cuentas y planificar es parte de prepararse, y confiar en Dios es dejar que Él marque el rumbo."
+   },
+   "dias": [
+    {
+     "ref": "1 Tesalonicenses 5:16-18",
+     "texto": "Estén siempre gozosos. Oren sin cesar. Den gracias a Dios en todo, porque esta es su voluntad para ustedes en Cristo Jesús.",
+     "puntos": [
+      "Dar gracias en todo",
+      "También por lo que costó",
+      "La gratitud ordena el corazón"
+     ],
+     "guion": null,
+     "deporte": "Al final del campeonato se saluda a todos, también al rival que nos ganó. Da gracias en todo."
+    },
+    {
+     "ref": "Salmo 103:2-3",
+     "texto": "¡Bendice, alma mía, al Señor, y no olvides ninguna de sus bendiciones! El Señor perdona todas tus maldades, y sana todas tus dolencias.",
+     "puntos": [
+      "No olvidar sus beneficios",
+      "Hacer memoria del año",
+      "Gratitud antes que cuentas"
+     ],
+     "guion": {
+      "titulo": "No olvides sus bendiciones",
+      "dato": {
+       "texto": "El Salmo 103 lleva el título «Salmo de David» y empieza y termina con la misma frase: «Bendice, alma mía, al Señor».",
+       "fuente": "Salmo 103:1 y 103:22"
+      },
+      "puntos": [
+       {
+        "desarrollo": "David le habla a su propia alma: «no olvides». La gratitud se pierde si no se hace memoria a propósito.",
+        "problema": "Llegar al fin de año recordando solo lo que salió mal.",
+        "solucion": "Hoy escribí cinco bendiciones de este año, con fecha si te acordás."
+       },
+       {
+        "desarrollo": "Dar gracias también por lo que no faltó: el pan de cada día, el trabajo, la salud, la familia.",
+        "problema": "Dar por sentado lo que se tuvo todo el año.",
+        "solucion": "En la cena, que cada uno diga una cosa que no le faltó este año."
+       },
+       {
+        "desarrollo": "Antes de mirar las cuentas, mirar lo recibido. Un corazón agradecido decide mejor sobre el dinero.",
+        "problema": "Encarar las cuentas de fin de año con angustia o con culpa.",
+        "solucion": "Antes de revisar tus gastos, hacé una oración corta de gratitud."
+       }
+      ]
+     },
+     "deporte": "El equipo que repasa sus buenas jugadas entra con confianza. No olvides ninguna de sus bendiciones."
+    },
+    {
+     "ref": "Proverbios 27:23-24",
+     "texto": "Mantente atento al estado de tus ovejas; cuida bien a tus rebaños, porque las riquezas no duran para siempre ni la corona permanece eternamente.",
+     "puntos": [
+      "Conocer el estado de lo que tenemos",
+      "Repasar cómo terminó el año",
+      "Lo material no dura para siempre"
+     ],
+     "guion": {
+      "titulo": "Conocer el estado de tus ovejas",
+      "dato": {
+       "texto": "En una encuesta de Gallup en Estados Unidos, solo uno de cada tres adultos (32 %) dijo preparar cada mes un presupuesto detallado de sus ingresos y gastos.",
+       "fuente": "Gallup, abril de 2013"
+      },
+      "puntos": [
+       {
+        "desarrollo": "El proverbio pide conocer bien el estado de lo que tenemos. Cerrar el año es buen momento para mirar las cuentas con calma.",
+        "problema": "No saber cuánto se gastó ni cuánto se debe.",
+        "solucion": "Anotá hoy tus deudas y cuotas pendientes, con el monto de cada mes."
+       },
+       {
+        "desarrollo": "Las fiestas suelen dejar gastos que llegan todos juntos en enero.",
+        "problema": "Llegar a enero sin saber cuánto se pagará de tarjeta y cuotas.",
+        "solucion": "Sumá lo que gastaste en las fiestas con tarjeta o en cuotas."
+       },
+       {
+        "desarrollo": "«Las riquezas no duran para siempre»: lo que tenemos es para administrarlo con cuidado, no para darlo por seguro.",
+        "problema": "Gastar como si el ingreso de diciembre se repitiera todos los meses.",
+        "solucion": "Separá una parte del aguinaldo, si lo recibiste, para los gastos de enero."
+       }
+      ]
+     },
+     "deporte": "Después del último partido se miran las estadísticas. Conocé el estado de tus cuentas antes de empezar."
+    },
+    {
+     "ref": "Proverbios 16:9",
+     "texto": "El corazón del hombre examina su camino, pero el Señor le corrige el rumbo.",
+     "puntos": [
+      "Planificar con humildad",
+      "El Señor corrige el rumbo",
+      "Metas claras y pocas"
+     ],
+     "guion": {
+      "titulo": "Planificar con Dios",
+      "dato": {
+       "texto": "Una revisión de 94 pruebas, con más de 8.000 participantes, encontró que decidir de antemano cuándo, dónde y cómo se va a dar un paso aumenta bastante la probabilidad de cumplir una meta.",
+       "fuente": "Gollwitzer y Sheeran, Advances in Experimental Social Psychology, 2006"
+      },
+      "puntos": [
+       {
+        "desarrollo": "El corazón hace sus planes y el Señor corrige el rumbo. Planificar no es desconfiar de Dios: es administrar con sabiduría.",
+        "problema": "Empezar el año sin ningún plan, esperando a ver qué pasa.",
+        "solucion": "Elegí una sola meta de dinero para el año que viene."
+       },
+       {
+        "desarrollo": "Una meta se cumple mejor cuando se decide cuándo, dónde y cómo se dará el primer paso.",
+        "problema": "Metas como «este año voy a ahorrar», sin pasos concretos.",
+        "solucion": "A tu meta agregale el primer paso: qué día de enero y cuánto."
+       },
+       {
+        "desarrollo": "Planificar en familia evita sorpresas y une las decisiones.",
+        "problema": "Que cada uno en la casa gaste por su lado sin hablarlo.",
+        "solucion": "Proponé una charla familiar sobre las metas del año que viene."
+       }
+      ]
+     },
+     "deporte": "El técnico arma el plan, pero en la cancha se ajusta. Planificá, y dejá que Dios corrija el rumbo."
+    },
+    {
+     "ref": "Habacuc 2:2",
+     "texto": "Y el Señor me respondió, y me dijo: «Escribe esta visión. Grábala sobre unas tablillas, para que pueda leerse de corrido.",
+     "puntos": [
+      "Escribir la visión",
+      "Que se pueda leer de corrido",
+      "Cerrar el año con un plan claro"
+     ],
+     "guion": {
+      "titulo": "Escribí la visión",
+      "dato": {
+       "texto": "Un análisis de 138 estudios encontró que registrar el propio avance ayuda a alcanzar las metas, sobre todo cuando se anota o se cuenta a otros.",
+       "fuente": "Harkin y otros, Psychological Bulletin, 2016"
+      },
+      "puntos": [
+       {
+        "desarrollo": "Dios le pide a Habacuc que escriba la visión, clara, para que se pueda leer de corrido. Lo que se escribe se recuerda.",
+        "problema": "Propósitos de Año Nuevo que solo quedan en palabras.",
+        "solucion": "Hoy, último día del año, escribí tu meta en un papel y pegala donde la veas."
+       },
+       {
+        "desarrollo": "La meta escrita sirve si se revisa. Anotar el avance ayuda a seguir.",
+        "problema": "Olvidarse de la meta a las pocas semanas.",
+        "solucion": "Marcá en el calendario un día de febrero para revisar cómo vas."
+       },
+       {
+        "desarrollo": "Fin de año se celebra con alegría, pero sin comprometer el año que empieza.",
+        "problema": "Gastar de más esta noche y arrancar enero endeudado.",
+        "solucion": "Celebrá con lo que tenés y agradecé a Dios con tu familia antes de las doce."
+       }
+      ]
+     },
+     "deporte": "El último entrenamiento del año se termina con la pizarra escrita para el próximo. Escribí la visión."
+    },
+    {
+     "ref": "Salmos 65:11",
+     "texto": "Con tu bondad engalanas el año; a tu paso vas esparciendo abundancia.",
+     "puntos": [
+      "Dios engalana el año con su bondad",
+      "Lo que tenemos es provisión que Él esparce",
+      "Empezar el año agradecidos y con orden"
+     ],
+     "guion": {
+      "titulo": "Un año engalanado con su bondad",
+      "dato": {
+       "texto": "Los romanos empezaron a contar el año civil desde el 1 de enero en el 153 a. C., cuando los cónsules pasaron a asumir su cargo ese día.",
+       "fuente": "Tito Livio, Periocha 47; Encyclopaedia Britannica, «New Year's Day»"
+      },
+      "puntos": [
+       {
+        "desarrollo": "El salmista no le agradece a Dios por un año perfecto, sino por su bondad, que adorna todo el año. Empezar dando gracias ordena el corazón antes que las cuentas.",
+        "problema": "Empezar el año con quejas por todo lo que faltó.",
+        "solucion": "Hoy, antes de que termine el día, escribí cinco cosas que Dios te dio el año pasado."
+       },
+       {
+        "desarrollo": "«A tu paso vas esparciendo abundancia»: lo que tenemos no es solo fruto de nuestro esfuerzo; también es provisión de Dios, y por eso se cuida.",
+        "problema": "Los gastos de las fiestas en tarjeta o en cuotas, que llegan todos juntos en enero.",
+        "solucion": "Sumá lo que gastaste en las fiestas con tarjeta o en cuotas y anotá cuánto vas a pagar por mes."
+       },
+       {
+        "desarrollo": "El año nuevo es un buen momento para empezar de nuevo, pero el orden no llega solo con el calendario: llega con decisiones pequeñas.",
+        "problema": "Listas de propósitos que se olvidan en febrero.",
+        "solucion": "Elegí una sola meta de dinero para este año, escribila y ponela donde la veas todos los días."
+       }
+      ]
+     },
+     "deporte": "Primer partido de la temporada: el marcador está en cero para todos. Empezá el año agradecido y con un plan."
+    },
+    {
+     "ref": "Salmos 37:5",
+     "texto": "Pon tu camino en las manos del Señor; confía en él, y él se encargará de todo.",
+     "puntos": [
+      "Poner el año en las manos de Dios",
+      "Planificar confiando en Él",
+      "Él se encarga de lo que no controlamos"
+     ],
+     "guion": {
+      "titulo": "Repaso: un año en sus manos",
+      "dato": {
+       "texto": "Investigadores de la Universidad de Pensilvania encontraron que las personas van más al gimnasio y se proponen más metas al comienzo de una semana, de un mes o de un año. Lo llamaron «efecto del nuevo comienzo».",
+       "fuente": "Dai, Milkman y Riis, Management Science, 2014"
+      },
+      "tipo": "resumen",
+      "ideas": [
+       "Dar gracias por el año que pasó ordena el corazón antes que las cuentas.",
+       "Planificar con Dios no es adivinar el futuro: es poner metas y dejar que Él dirija los pasos.",
+       "Las cuentas en orden empiezan con una decisión pequeña: saber cuánto se debe y elegir una meta."
+      ],
+      "accion": "Esta semana, sentate con tu familia, repasen juntos los gastos de las fiestas y elijan una meta de ahorro para el año. Pónganla en las manos de Dios en oración."
+     },
+     "deporte": "El ciclista revisa la ruta antes de salir, pero pedalea confiando. Poné tu camino en las manos del Señor."
     }
    ]
   }

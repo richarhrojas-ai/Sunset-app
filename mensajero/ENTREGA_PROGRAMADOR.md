@@ -257,14 +257,15 @@ La versión de producción se acepta cuando **`node tests/humo.cjs` pasa los 89 
 
 Para que los locutores practiquen desde el 1 de diciembre hay dos versiones. Las dos salen de la misma app y no hay que tocar el código:
 
-- **A · `public/diciembre-2026-y-2027.html`:** las semanas 49 a 52 de 2026 y, a continuación, las 53 semanas de 2027 (57 en total). Es la versión para dejar instalada: el 3 de enero sigue sola con la serie 2027.
-- **B · `public/practica-diciembre-2026.html`:** solo las semanas 49 a 52 de 2026, para practicar. Muestra únicamente los 4 temas de diciembre.
+- **A · `public/diciembre-2026-y-2027.html`:** las semanas 49 a 53 de 2026 y, a continuación, las semanas 2 a 53 de 2027 (57 en total). Es la versión para dejar instalada: el 3 de enero sigue sola con la serie 2027.
+- **B · `public/practica-diciembre-2026.html`:** solo las semanas 49 a 53 de 2026 (hasta el 2 de enero), para practicar. Muestra únicamente los 5 temas de esas semanas.
+- **Semana 53 de 2026 (27 dic – 2 ene, Azul · Finanzas):** ocupa las mismas fechas que la semana 1 de 2027 (en Asana, «Semana 1 - Finanzas»). Tiene los mismos subtemas, marco y equipo; de domingo a jueves trae contenido nuevo y el viernes 1 y el sábado 2 son iguales a la semana 1. En la versión A reemplaza a la semana 1, porque dos semanas no pueden empezar el mismo día: el 1 y el 2 de enero se marcan como `2026/w53`. En la app 2027 sola no cambia nada.
 - **Contenido:** `content/diciembre_2026.json`, generado por `tools/diciembre_2026.py`. Tiene el mismo formato que una semana de 2027 y además el campo `anio: 2026`.
   - Los versículos (RVC) y las frases célebres de las semanas 50 a 52 se toman por referencia de los ya verificados en 2027.
   - La semana 49 viene de su documento semanal.
   - Los enfoques de las semanas 51 («Cerrar el año como líder») y 52 («Navidad en familia») fueron propuestos y Richarh los confirmó el 2 de diciembre de 2026.
 - **Armado:** `python3 tools/diciembre_2026.py && python3 tools/build_practica.py`. El script reemplaza el bloque DATA de `index.html` y cambia el título.
-- **Las marcas no se pierden:** las claves usan el año de cada semana (`2026/w49/…`). Lo que un locutor marque en la práctica se ve igual en la versión A, y no choca con las semanas 49 a 52 de 2027.
+- **Las marcas no se pierden:** las claves usan el año de cada semana (`2026/w49/…` a `2026/w53/…`). Lo que un locutor marque en la práctica se ve igual en la versión A, y no choca con las semanas 49 a 53 de 2027.
 - **Cambios en la app (sirven también para 2027 sola):**
   - `keyBase` usa `w.anio`.
   - Los meses son periodos año+mes (`PER`, `perDe`, `enPer`) y el selector de mes muestra el año.
@@ -273,8 +274,8 @@ Para que los locutores practiquen desde el 1 de diciembre hay dos versiones. Las
   - Se agregó la Navidad de 2026 a `ESPECIALES`.
   - Los campos opcionales `DATA.titulo` y `DATA.arranca` cambian los textos «La serie 2027» y «El año arranca».
 - **Panel del director:** si llegan planillas de 2026 y de 2027 aparece un selector de año, y se mira un año a la vez. La semana 53 cuenta en 2027 aunque termine el 1 de enero de 2028.
-- **Sin contenido:** del domingo 27 al jueves 31 de diciembre. En la versión A, la semana 1 de 2027 empieza el viernes 1 de enero, igual que en el calendario impreso.
-- **Prueba de humo:** 10 controles nuevos para las dos versiones (99 en total).
+- **Prueba de humo:** 13 controles nuevos para las dos versiones (102 en total).
+- **`DATA.hasta`** (opcional): último día que cuentan los informes por mes. La práctica lo usa para incluir el 1 y el 2 de enero.
 
 ## 11. Decisiones pendientes (no son del programador, pero lo afectan)
 

@@ -1034,7 +1034,7 @@ function semanaHoy() {
 let cur = semanaHoy();
 sem.forEach((w, j) => { w.ix = j; });
 // meses que cubre la app (puede cruzar de año: diciembre 2026 + 2027); m = índice de periodo
-const PER = []; { const a = dateOf(sem[0].inicio), b = dateOf(sem[sem.length-1].inicio); a.setDate(a.getDate() + (sem[0].desde || 0)); b.setDate(b.getDate() + 6); const tope = new Date(sem[sem.length-1].anio || DATA.anio, 11, 31); if (b > tope) b.setTime(+tope);
+const PER = []; { const a = dateOf(sem[0].inicio), b = dateOf(sem[sem.length-1].inicio); a.setDate(a.getDate() + (sem[0].desde || 0)); b.setDate(b.getDate() + 6); const tope = DATA.hasta ? dateOf(DATA.hasta) : new Date(sem[sem.length-1].anio || DATA.anio, 11, 31); if (b > tope) b.setTime(+tope);
   for (const d = new Date(a.getFullYear(), a.getMonth(), 1); d <= b; d.setMonth(d.getMonth() + 1)) PER.push({a: d.getFullYear(), m: d.getMonth()}); }
 const perDe = f => PER.findIndex(p => p.a === f.getFullYear() && p.m === f.getMonth());
 const enPer = (f, k) => !!PER[k] && f.getFullYear() === PER[k].a && f.getMonth() === PER[k].m;
