@@ -2214,6 +2214,12 @@
       if (m) v.appendChild(el('cite', null, m[2]));
       box.appendChild(v);
     }
+    if (viewing !== 0) {
+      const fl = el('button', 'dq-more flyer-open', 'Crear flyer para compartir');   // frase del día, versículo, consejo…
+      fl.type = 'button';
+      fl.addEventListener('click', () => openFlyer(Y, viewing, day, D));
+      box.appendChild(fl);
+    }
     const more = el('button', 'hoy-more', 'Ver la semana completa');
     more.type = 'button';
     more.appendChild(icon('right'));
@@ -2356,6 +2362,174 @@
 
   // ── Toast ──
   let toastTimer = null;
+  // ── Flyer para compartir ──
+  // Como el de Mensajero: el paisaje y el árbol de la semana, el logo, un mensaje de agradecimiento, el versículo
+  // de la semana (o la frase de hoy), la referencia, la fecha y la firma «Nombre — Sunset». Se dibuja en un canvas
+  // de 1080 × 1350 (formato de redes) y se descarga o se comparte como imagen.
+  const FLYER_W = 1080, FLYER_H = 1350;
+  let flyer = null;   // { YY, w, day, date, mode, what }
+  const lsGet = (key, def) => { try { return localStorage.getItem(key) || def; } catch (e) { return def; } };
+  const lsSet = (key, v) => { try { localStorage.setItem(key, v); } catch (e) { /* sin almacenamiento */ } };
+  // Textos que puede llevar el flyer: la frase de hoy y cada texto de la semana.
+  const FLYER_TEXTS = [['hoy', 'Frase de hoy'], ['hook', 'Frase de la semana'], ['regalo', '@Regalo (versículo)'], ['pensamiento', '@Pensamiento'], ['desafio', '@Desafío'], ['consejo', '@Consejo'], ['frase', '@Frase']];
+  function flyerRaw(f) {
+    const wk = weekAt(f.YY, f.w);
+    if (f.what === 'hoy') { const p = dayPhrase(f.YY, f.w, f.day); return { raw: p.text, label: p.label }; }
+    if (f.what === 'hook') return { raw: wk.hook, label: wk.title || 'La frase de la semana' };
+    const c = DAY_CARDS.find((x) => x.key === f.what);
+    return { raw: wk[f.what], label: c ? c.label : '' };
+  }
+  function flyerText(f) {
+    const src = flyerRaw(f);
+    const raw = String(src.raw || '').trim();
+    // Firma o cita solo si lo que sigue al guion es corto y empieza con mayúscula (igual que en la app).
+    const m = raw.match(/^([\s\S]*?)\s+—\s+([^—]+)$/);
+    const sig = m && m[2].length <= 60 && /^[A-ZÁÉÍÓÚÑ0-9]/.test(m[2].trim());
+    let text = sig ? m[1] : raw, ref = sig ? m[2].trim() : '';
+    if (!ref) ref = src.label;
+    text = text.replace(/^[“"«]\s*|\s*[”"»]$/g, '').trim();
+    return { text: text, ref: ref };
+  }
+  function loadImg(src) {
+    return new Promise(function (res, rej) { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+  }
+  function wrapLines(ctx, text, maxW) {
+    const words = text.split(/\s+/), lines = [];
+    let line = '';
+    words.forEach(function (w) {
+      const t = line ? line + ' ' + w : w;
+      if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t;
+    });
+    if (line) lines.push(line);
+    return lines;
+  }
+  async function drawFlyer(f) {
+    const night = f.mode === 'night';
+    const wk = weekAt(f.YY, f.w);
+    const color = f.YY.themes[wk.col].name;
+    const tr = treeOf(color);
+    const bg = night ? tr.bg : (tr.day || tr.bg);
+    const ink = night ? '#ffffff' : '#1d1428';
+    const soft = night ? 'rgba(255,255,255,.78)' : 'rgba(29,20,40,.72)';
+    const gold = night ? '#f2c94c' : '#8a5a00';
+    try { await Promise.all(['italic 300 46px Jost', 'italic 500 50px Jost', '400 30px Jost', '800 44px Nunito', '700 44px "Dancing Script"'].map((x) => document.fonts.load(x))); } catch (e) { /* fuentes del sistema */ }
+    const c = document.createElement('canvas');
+    c.width = FLYER_W; c.height = FLYER_H;
+    const ctx = c.getContext('2d');
+    const spacing = (px) => { if ('letterSpacing' in ctx) ctx.letterSpacing = px + 'px'; };
+    // Fondo y paisaje (la parte baja de la imagen, donde está el árbol).
+    ctx.fillStyle = night ? bg.top : bg.low; ctx.fillRect(0, 0, FLYER_W, FLYER_H);
+    const IMG_H = 780;
+    try {
+      const img = await loadImg('images/trees/' + color + '-tall' + (night ? '' : '-day') + '.webp');
+      const sc = FLYER_W / img.naturalWidth, srcH = IMG_H / sc;
+      const sy = Math.max(0, img.naturalHeight - srcH - img.naturalHeight * 0.03);
+      ctx.drawImage(img, 0, sy, img.naturalWidth, srcH, 0, 0, FLYER_W, IMG_H);
+    } catch (e) { /* sin imagen: queda el color de fondo */ }
+    const fade = ctx.createLinearGradient(0, IMG_H - 260, 0, IMG_H + 10);
+    const base = night ? bg.top : bg.low;
+    fade.addColorStop(0, 'rgba(0,0,0,0)'); fade.addColorStop(1, base);
+    ctx.fillStyle = fade; ctx.fillRect(0, IMG_H - 260, FLYER_W, 270);
+    ctx.fillStyle = base; ctx.fillRect(0, IMG_H, FLYER_W, FLYER_H - IMG_H);
+    // Logo, Sunset y Soluciones Prácticas.
+    const top = ctx.createLinearGradient(0, 0, 0, 220);
+    top.addColorStop(0, night ? 'rgba(0,0,0,.35)' : 'rgba(255,255,255,.55)'); top.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = top; ctx.fillRect(0, 0, FLYER_W, 220);
+    try { const logo = await loadImg('images/logo-grande.webp'); ctx.drawImage(logo, 56, 46, 112, 112); } catch (e) { /* */ }
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = night ? '#ffffff' : '#1d1428';
+    ctx.font = '800 46px Nunito, sans-serif'; spacing(0); ctx.fillText('Sunset', 184, 104);
+    ctx.font = '400 19px Jost, sans-serif'; spacing(5); ctx.fillStyle = night ? 'rgba(255,255,255,.85)' : 'rgba(29,20,40,.75)';
+    ctx.fillText('SOLUCIONES PRÁCTICAS', 186, 138);
+    // Mensaje, texto, referencia y fecha (en un bloque centrado); la firma queda siempre abajo.
+    const t = flyerText(f);
+    ctx.textAlign = 'center';
+    const msgY = IMG_H + 46;
+    if (f.msg) { ctx.fillStyle = gold; ctx.font = 'italic 500 50px Jost, sans-serif'; spacing(0); ctx.fillText(f.msg, FLYER_W / 2, msgY); }
+    const AREA_TOP = msgY + 50, AREA_BOT = FLYER_H - 150;   // espacio para frase + referencia + fecha
+    let size = 46, lines, lh;
+    const tail = 110;                                       // referencia y fecha
+    do {
+      ctx.font = 'italic 300 ' + size + 'px Jost, sans-serif';
+      lines = wrapLines(ctx, '“' + t.text + '”', 900);
+      lh = size * 1.38; size -= 2;
+    } while (lines.length * lh + tail > AREA_BOT - AREA_TOP && size > 26);
+    const blockH = lines.length * lh + tail;
+    let y = AREA_TOP + Math.max(0, (AREA_BOT - AREA_TOP - blockH) / 2);
+    ctx.fillStyle = ink; spacing(0);
+    lines.forEach((ln) => { y += lh; ctx.fillText(ln, FLYER_W / 2, y - lh * 0.22); });
+    if (t.ref) {
+      ctx.fillStyle = gold; spacing(6);
+      let rs = 30; do { ctx.font = '500 ' + rs + 'px Jost, sans-serif'; rs -= 2; } while (ctx.measureText(t.ref.toUpperCase()).width > 940 && rs > 18);
+      ctx.fillText(t.ref.toUpperCase(), FLYER_W / 2, y + 58);
+    }
+    const d = f.date;
+    ctx.fillStyle = soft; ctx.font = '400 22px Jost, sans-serif'; spacing(4);
+    ctx.fillText((WEEKDAYS[d.getDay()] + ', ' + d.getDate() + ' de ' + MONTHS[d.getMonth()] + ' de ' + d.getFullYear()).toUpperCase(), FLYER_W / 2, y + 100);
+    // Firma.
+    ctx.strokeStyle = night ? 'rgba(255,255,255,.35)' : 'rgba(29,20,40,.3)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(FLYER_W - 340, FLYER_H - 92); ctx.lineTo(FLYER_W - 70, FLYER_H - 92); ctx.stroke();
+    ctx.textAlign = 'right'; ctx.fillStyle = ink; spacing(0);
+    ctx.font = '700 40px "Dancing Script", cursive';
+    ctx.fillText((f.name ? f.name + ' — ' : '') + 'Sunset', FLYER_W - 70, FLYER_H - 46);
+    return c;
+  }
+  async function paintFlyer() {
+    if (!flyer) return;
+    flyer.name = $('flyerName').value.trim();
+    flyer.msg = $('flyerMsg').value.trim();
+    lsSet('sunset_flyer_nombre', flyer.name); lsSet('sunset_flyer_mensaje', flyer.msg);
+    document.querySelectorAll('#flyerModal [data-m]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === flyer.mode)));
+    $('flyerWhat').value = flyer.what;
+    const c = await drawFlyer(flyer);
+    flyer.canvas = c;
+    try { $('flyerImg').src = c.toDataURL('image/png'); } catch (e) { $('flyerImg').removeAttribute('src'); toast('No se pudo generar la imagen en este navegador'); }
+  }
+  function openFlyer(YY, w, day, date) {
+    flyer = { YY: YY, w: w, day: day, date: new Date(date), mode: themeNow() === 'day' ? 'day' : 'night', what: 'hoy' };
+    // Solo las opciones con texto (el sábado, «Frase de hoy» serían las preguntas: se ofrece igual, pero sin texto vacío).
+    const sel = $('flyerWhat');
+    sel.textContent = '';
+    FLYER_TEXTS.forEach(function (o) {
+      const tmp = Object.assign({}, flyer, { what: o[0] });
+      if (!String(flyerRaw(tmp).raw || '').trim()) return;
+      const op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; sel.appendChild(op);
+    });
+    if (day === 6) flyer.what = 'hook';
+    $('flyerName').value = lsGet('sunset_flyer_nombre', 'Richarh Rojas');
+    $('flyerMsg').value = lsGet('sunset_flyer_mensaje', '¡Gracias por acompañarnos!');
+    $('flyerShare').hidden = !(navigator.canShare && navigator.share);
+    $('flyerModal').hidden = false;
+    paintFlyer();
+    $('flyerSave').focus({ preventScroll: true });
+  }
+  function closeFlyer() { $('flyerModal').hidden = true; flyer = null; }
+  const flyerFile = () => 'sunset-flyer-' + flyer.date.getFullYear() + '-' + String(flyer.date.getMonth() + 1).padStart(2, '0') + '-' + String(flyer.date.getDate()).padStart(2, '0') + '.png';
+  document.querySelectorAll('#flyerModal [data-m]').forEach((b) => b.addEventListener('click', () => { flyer.mode = b.dataset.m; paintFlyer(); }));
+  $('flyerWhat').addEventListener('change', function () { flyer.what = this.value; paintFlyer(); });
+  $('flyerName').addEventListener('input', debounce(paintFlyer, 400));
+  $('flyerMsg').addEventListener('input', debounce(paintFlyer, 400));
+  $('flyerClose').addEventListener('click', closeFlyer);
+  $('flyerModal').addEventListener('click', function (e) { if (e.target === this) closeFlyer(); });
+  $('flyerSave').addEventListener('click', function () {
+    if (!flyer || !flyer.canvas) return;
+    flyer.canvas.toBlob(function (blob) {
+      if (!blob) return;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = flyerFile();
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    }, 'image/png');
+  });
+  $('flyerShare').addEventListener('click', function () {
+    if (!flyer || !flyer.canvas) return;
+    flyer.canvas.toBlob(function (blob) {
+      const file = new File([blob], flyerFile(), { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ files: [file] }).catch(() => {});
+      else toast('Este dispositivo no permite compartir imágenes; usa Descargar');
+    }, 'image/png');
+  });
+
   function toast(msg) {
     const t = $('toast');
     t.textContent = msg;
@@ -2739,6 +2913,7 @@
     if (e.key === 'Escape' && !$('search').hidden) { closeSearch(); return; }
     if (e.key === 'Escape' && editing) { closeEditor(); return; }
     if (e.key === 'Escape' && !$('wordModal').hidden) { closeWord(); return; }
+    if (e.key === 'Escape' && !$('flyerModal').hidden) { closeFlyer(); return; }
     if (e.key === 'Escape' && !$('ask').hidden) { const c = $('askActions').querySelector('button:last-child'); if (c) c.click(); return; }
     if (e.target.closest('input,textarea') || document.querySelector('[role=dialog]:not([hidden])') || editing) return;
     if (e.key === 'ArrowLeft') step(-1);

@@ -281,6 +281,30 @@
   </form>
 </div>
 
+<div class="modal" id="flyerModal" hidden role="dialog" aria-modal="true" aria-labelledby="flyerTitle">
+  <div class="modal-box flyer-box">
+    <div class="flyer-head">
+      <h2 class="sheet-eyebrow" id="flyerTitle">Flyer para compartir</h2>
+      <div class="flyer-seg" role="group" aria-label="Modo del flyer">
+        <button type="button" data-m="night">Noche</button><button type="button" data-m="day">Día</button>
+      </div>
+    </div>
+    <label class="field-label" for="flyerWhat">Texto</label>
+    <select id="flyerWhat" class="grat flyer-input"></select>
+    <label class="field-label" for="flyerName">Tu nombre</label>
+    <input type="text" id="flyerName" class="grat flyer-input" maxlength="60" autocomplete="off">
+    <label class="field-label" for="flyerMsg">Mensaje</label>
+    <input type="text" id="flyerMsg" class="grat flyer-input" maxlength="60" autocomplete="off">
+    <img id="flyerImg" class="flyer-img" alt="Vista previa del flyer">
+    <p class="field-hint">Si el botón no descarga, mantén presionada la imagen para guardarla.</p>
+    <div class="ask-actions">
+      <button class="btn primary" id="flyerSave" type="button">Descargar</button>
+      <button class="btn" id="flyerShare" type="button" hidden>Compartir</button>
+      <button class="btn" id="flyerClose" type="button">Cerrar</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal" id="wordModal" hidden role="dialog" aria-modal="true" aria-labelledby="wordEyebrow wordTitle">
   <div class="modal-box">
     <div class="sheet-eyebrow" id="wordEyebrow"></div>

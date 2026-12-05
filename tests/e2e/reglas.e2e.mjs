@@ -171,3 +171,20 @@ test('nombres completos en pantalla (Ahorro de Tiempo)', async () => {
   await p.locator('#dims button').nth(5).click();
   assert.equal(await p.textContent('#capWord'), 'Ahorro de Tiempo');
 });
+
+test('flyer para compartir: elige el texto, cambia Noche y Día, y se descarga', async () => {
+  const p = await openApp(env, { date: '2027-01-13T10:00:00' });
+  await p.click('#hoyView .flyer-open');
+  await p.waitForFunction(() => (document.getElementById('flyerImg').src || '').startsWith('data:image/png'));
+  const opts = await p.locator('#flyerWhat option').allInnerTexts();
+  assert.ok(opts.includes('Frase de hoy') && opts.includes('@Consejo') && opts.includes('@Regalo (versículo)'), opts.join(' | '));
+  const before = await p.getAttribute('#flyerImg', 'src');
+  await p.selectOption('#flyerWhat', 'consejo');
+  await p.click('#flyerModal [data-m="day"]');
+  await p.waitForFunction((b) => document.getElementById('flyerImg').src !== b, before);
+  const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#flyerSave')]);
+  assert.equal(dl.suggestedFilename(), 'sunset-flyer-2027-01-13.png');
+  await p.click('#flyerClose');
+  assert.ok(await p.isHidden('#flyerModal'));
+  assert.deepEqual(p.errors, []);
+});
