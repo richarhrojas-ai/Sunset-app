@@ -335,26 +335,32 @@
     if (opts.background) { ctx.fillStyle = opts.background; ctx.fillRect(0, 0, S, S); }
     const cx = S / 2, cy = S * 0.46, R = S * 0.42;
 
-    // Halo suave alrededor del sol: da un borde limpio y luminoso.
+    // Halo suave y dorado alrededor del sol: da un borde limpio y luminoso.
     const halo = ctx.createRadialGradient(cx, cy, R * 0.96, cx, cy, R * 1.1);
-    halo.addColorStop(0, 'rgba(248,178,92,0.55)');
-    halo.addColorStop(0.45, 'rgba(248,178,92,0.18)');
-    halo.addColorStop(1, 'rgba(248,178,92,0)');
+    halo.addColorStop(0, 'rgba(255,196,84,0.62)');
+    halo.addColorStop(0.45, 'rgba(255,196,84,0.2)');
+    halo.addColorStop(1, 'rgba(255,196,84,0)');
     ctx.fillStyle = halo;
     ctx.beginPath(); ctx.arc(cx, cy, R * 1.1, 0, Math.PI * 2); ctx.fill();
 
-    // Sol: degradé arriba y franjas separadas por líneas oscuras abajo.
+    // Sol: arriba, de naranja suave a dorado; abajo, franjas que van del dorado al amarillo claro del horizonte.
     ctx.save();
     ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
     const g = ctx.createLinearGradient(0, cy - R, 0, cy + R * 0.1);
-    g.addColorStop(0, '#F5A052'); g.addColorStop(1, '#E8663C');
+    g.addColorStop(0, '#F59A4A'); g.addColorStop(0.6, '#F08A3E'); g.addColorStop(1, '#F7A944');
     ctx.fillStyle = g; ctx.fillRect(cx - R, cy - R, R * 2, R * 1.1);
-    const bands = ['#EF7A46', '#F59A4E', '#F8C25E', '#FBE08E', '#FCEFB8'];
+    const bands = ['#F8B347', '#FAC453', '#FCD666', '#FDE68C', '#FFF3BF'];
     const top = cy + R * 0.1, bandH = (R * 0.9) / bands.length, gap = Math.max(0.7, R * 0.045);
     bands.forEach(function (c, i) {
       ctx.fillStyle = c;
       ctx.fillRect(cx - R, top + i * bandH + gap, R * 2, bandH - gap);
     });
+    // Resplandor: luz cálida que nace en el horizonte, detrás del árbol, para que se lea como un sol que brilla.
+    const glow = ctx.createRadialGradient(cx, cy + R * 0.12, 0, cx, cy + R * 0.12, R * 0.95);
+    glow.addColorStop(0, 'rgba(255,240,170,0.75)');
+    glow.addColorStop(0.35, 'rgba(255,214,110,0.38)');
+    glow.addColorStop(1, 'rgba(255,190,80,0)');
+    ctx.fillStyle = glow; ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
     ctx.restore();
 
     // ── Árbol del logo ──
