@@ -2420,7 +2420,7 @@
     // Arriba, centrado como el logo de la app: el dibujo, «Sunset» y «SOLUCIONES PRÁCTICAS».
     const base = night ? bg.top : bg.low;
     ctx.fillStyle = base; ctx.fillRect(0, 0, FLYER_W, FLYER_H);
-    const IMG_TOP = 270, IMG_BOT = 830;
+    const IMG_TOP = 252, IMG_BOT = 830;
     // Paisaje ancho de la semana, recortado alrededor del árbol (cabe entero, con cielo a los lados).
     try {
       const img = await loadImg('images/trees/' + color + '-wide' + (night ? '' : '-day') + '.webp');
@@ -2439,8 +2439,8 @@
     ctx.fillStyle = fade; ctx.fillRect(0, IMG_BOT - 170, FLYER_W, 172);
     try { const logo = await loadImg('images/logo-grande.webp'); ctx.drawImage(logo, FLYER_W / 2 - 66, 34, 132, 132); } catch (e) { /* */ }
     ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-    ctx.fillStyle = ink; ctx.font = '800 58px Nunito, sans-serif'; spacing(0); ctx.fillText('Sunset', FLYER_W / 2, 222);
-    ctx.fillStyle = soft; ctx.font = '400 19px Jost, sans-serif'; spacing(7); ctx.fillText('SOLUCIONES PRÁCTICAS', FLYER_W / 2 + 3, 256);
+    ctx.fillStyle = ink; ctx.font = '800 58px Nunito, sans-serif'; spacing(0); ctx.fillText('Sunset', FLYER_W / 2, 204);
+    ctx.fillStyle = soft; ctx.font = '400 19px Jost, sans-serif'; spacing(7); ctx.fillText('SOLUCIONES PRÁCTICAS', FLYER_W / 2 + 3, 237);
     const IMG_H = IMG_BOT;
     // Mensaje, texto, referencia y fecha (en un bloque centrado); la firma queda siempre abajo.
     const t = flyerText(f);
@@ -2468,8 +2468,6 @@
     ctx.fillStyle = soft; ctx.font = '400 22px Jost, sans-serif'; spacing(4);
     ctx.fillText((WEEKDAYS[d.getDay()] + ', ' + d.getDate() + ' de ' + MONTHS[d.getMonth()] + ' de ' + d.getFullYear()).toUpperCase(), FLYER_W / 2, y + 100);
     // Firma.
-    ctx.strokeStyle = night ? 'rgba(255,255,255,.35)' : 'rgba(29,20,40,.3)'; ctx.lineWidth = 2;
-    if (f.name) { ctx.beginPath(); ctx.moveTo(FLYER_W - 340, FLYER_H - 92); ctx.lineTo(FLYER_W - 70, FLYER_H - 92); ctx.stroke(); }
     ctx.textAlign = 'right'; ctx.fillStyle = ink; spacing(0);
     ctx.font = '700 40px "Dancing Script", cursive';
     if (f.name) ctx.fillText(f.name, FLYER_W - 70, FLYER_H - 46);
