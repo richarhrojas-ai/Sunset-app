@@ -293,8 +293,16 @@
     <select id="flyerWhat" class="grat flyer-input"></select>
     <label class="field-label" for="flyerName">Tu nombre</label>
     <input type="text" id="flyerName" class="grat flyer-input" maxlength="60" autocomplete="off">
-    <label class="field-label" for="flyerMsg">Mensaje</label>
-    <input type="text" id="flyerMsg" class="grat flyer-input" maxlength="60" autocomplete="off">
+    <label class="field-label" for="flyerMsgSel">Agradecimiento</label>
+    <select id="flyerMsgSel" class="grat flyer-input">
+      <option>¡Gracias por tu saludo!</option>
+      <option>¡Gracias por comunicarte!</option>
+      <option>¡Gracias por escribir!</option>
+      <option>¡Gracias por acompañar!</option>
+      <option value="">Sin agradecimiento</option>
+      <option value="*">Escribir otro…</option>
+    </select>
+    <input type="text" id="flyerMsg" class="grat flyer-input" maxlength="60" autocomplete="off" aria-label="Agradecimiento propio" hidden>
     <img id="flyerImg" class="flyer-img" alt="Vista previa del flyer">
     <p class="field-hint">Si el botón no descarga, mantén presionada la imagen para guardarla.</p>
     <div class="ask-actions">

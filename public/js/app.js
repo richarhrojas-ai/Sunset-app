@@ -2363,8 +2363,8 @@
   // ── Toast ──
   let toastTimer = null;
   // ── Flyer para compartir ──
-  // Como el de Mensajero: el paisaje y el árbol de la semana, el logo, un mensaje de agradecimiento, el versículo
-  // de la semana (o la frase de hoy), la referencia, la fecha y la firma «Nombre — Sunset». Se dibuja en un canvas
+  // Como el de Mensajero: el logo centrado arriba, el paisaje y el árbol de la semana, un agradecimiento en singular,
+  // el texto elegido (frase de hoy, versículo, consejo…), la referencia, la fecha y la firma con el nombre. Se dibuja en un canvas
   // de 1080 × 1350 (formato de redes) y se descarga o se comparte como imagen.
   const FLYER_W = 1080, FLYER_H = 1350;
   let flyer = null;   // { YY, w, day, date, mode, what }
@@ -2417,34 +2417,35 @@
     c.width = FLYER_W; c.height = FLYER_H;
     const ctx = c.getContext('2d');
     const spacing = (px) => { if ('letterSpacing' in ctx) ctx.letterSpacing = px + 'px'; };
-    // Fondo y paisaje (la parte baja de la imagen, donde está el árbol).
-    ctx.fillStyle = night ? bg.top : bg.low; ctx.fillRect(0, 0, FLYER_W, FLYER_H);
-    const IMG_H = 780;
-    try {
-      const img = await loadImg('images/trees/' + color + '-tall' + (night ? '' : '-day') + '.webp');
-      const sc = FLYER_W / img.naturalWidth, srcH = IMG_H / sc;
-      const sy = Math.max(0, img.naturalHeight - srcH - img.naturalHeight * 0.03);
-      ctx.drawImage(img, 0, sy, img.naturalWidth, srcH, 0, 0, FLYER_W, IMG_H);
-    } catch (e) { /* sin imagen: queda el color de fondo */ }
-    const fade = ctx.createLinearGradient(0, IMG_H - 260, 0, IMG_H + 10);
+    // Arriba, centrado como el logo de la app: el dibujo, «Sunset» y «SOLUCIONES PRÁCTICAS».
     const base = night ? bg.top : bg.low;
-    fade.addColorStop(0, 'rgba(0,0,0,0)'); fade.addColorStop(1, base);
-    ctx.fillStyle = fade; ctx.fillRect(0, IMG_H - 260, FLYER_W, 270);
-    ctx.fillStyle = base; ctx.fillRect(0, IMG_H, FLYER_W, FLYER_H - IMG_H);
-    // Logo, Sunset y Soluciones Prácticas.
-    const top = ctx.createLinearGradient(0, 0, 0, 220);
-    top.addColorStop(0, night ? 'rgba(0,0,0,.35)' : 'rgba(255,255,255,.55)'); top.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = top; ctx.fillRect(0, 0, FLYER_W, 220);
-    try { const logo = await loadImg('images/logo-grande.webp'); ctx.drawImage(logo, 56, 46, 112, 112); } catch (e) { /* */ }
-    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-    ctx.fillStyle = night ? '#ffffff' : '#1d1428';
-    ctx.font = '800 46px Nunito, sans-serif'; spacing(0); ctx.fillText('Sunset', 184, 104);
-    ctx.font = '400 19px Jost, sans-serif'; spacing(5); ctx.fillStyle = night ? 'rgba(255,255,255,.85)' : 'rgba(29,20,40,.75)';
-    ctx.fillText('SOLUCIONES PRÁCTICAS', 186, 138);
+    ctx.fillStyle = base; ctx.fillRect(0, 0, FLYER_W, FLYER_H);
+    const IMG_TOP = 270, IMG_BOT = 830;
+    // Paisaje ancho de la semana, recortado alrededor del árbol (cabe entero, con cielo a los lados).
+    try {
+      const img = await loadImg('images/trees/' + color + '-wide' + (night ? '' : '-day') + '.webp');
+      const sc = 0.66 * img.naturalHeight / 1120, sh = (IMG_BOT - IMG_TOP) / sc, sw = FLYER_W / sc;
+      const sy = Math.max(0, Math.min(img.naturalHeight - sh, img.naturalHeight * 0.85 + img.naturalHeight * 0.055 - sh));
+      const sx = Math.max(0, (img.naturalWidth - sw) / 2);
+      ctx.drawImage(img, sx, sy, sw, sh, 0, IMG_TOP, FLYER_W, IMG_BOT - IMG_TOP);
+    } catch (e) { /* sin imagen: queda el color de fondo */ }
+    const fadeTop = ctx.createLinearGradient(0, IMG_TOP, 0, IMG_TOP + 70);
+    // Degradés hacia el mismo color del fondo, transparente (no hacia negro, que deja una franja gris de día).
+    const clear = (hex) => { const n = parseInt(String(hex).slice(1), 16); return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',0)'; };
+    fadeTop.addColorStop(0, base); fadeTop.addColorStop(1, clear(base));
+    ctx.fillStyle = fadeTop; ctx.fillRect(0, IMG_TOP, FLYER_W, 70);
+    const fade = ctx.createLinearGradient(0, IMG_BOT - 170, 0, IMG_BOT + 2);
+    fade.addColorStop(0, clear(base)); fade.addColorStop(1, base);
+    ctx.fillStyle = fade; ctx.fillRect(0, IMG_BOT - 170, FLYER_W, 172);
+    try { const logo = await loadImg('images/logo-grande.webp'); ctx.drawImage(logo, FLYER_W / 2 - 66, 34, 132, 132); } catch (e) { /* */ }
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = ink; ctx.font = '800 58px Nunito, sans-serif'; spacing(0); ctx.fillText('Sunset', FLYER_W / 2, 222);
+    ctx.fillStyle = soft; ctx.font = '400 19px Jost, sans-serif'; spacing(7); ctx.fillText('SOLUCIONES PRÁCTICAS', FLYER_W / 2 + 3, 256);
+    const IMG_H = IMG_BOT;
     // Mensaje, texto, referencia y fecha (en un bloque centrado); la firma queda siempre abajo.
     const t = flyerText(f);
     ctx.textAlign = 'center';
-    const msgY = IMG_H + 46;
+    const msgY = IMG_H + 40;
     if (f.msg) { ctx.fillStyle = gold; ctx.font = 'italic 500 50px Jost, sans-serif'; spacing(0); ctx.fillText(f.msg, FLYER_W / 2, msgY); }
     const AREA_TOP = msgY + 50, AREA_BOT = FLYER_H - 150;   // espacio para frase + referencia + fecha
     let size = 46, lines, lh;
@@ -2468,17 +2469,19 @@
     ctx.fillText((WEEKDAYS[d.getDay()] + ', ' + d.getDate() + ' de ' + MONTHS[d.getMonth()] + ' de ' + d.getFullYear()).toUpperCase(), FLYER_W / 2, y + 100);
     // Firma.
     ctx.strokeStyle = night ? 'rgba(255,255,255,.35)' : 'rgba(29,20,40,.3)'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(FLYER_W - 340, FLYER_H - 92); ctx.lineTo(FLYER_W - 70, FLYER_H - 92); ctx.stroke();
+    if (f.name) { ctx.beginPath(); ctx.moveTo(FLYER_W - 340, FLYER_H - 92); ctx.lineTo(FLYER_W - 70, FLYER_H - 92); ctx.stroke(); }
     ctx.textAlign = 'right'; ctx.fillStyle = ink; spacing(0);
     ctx.font = '700 40px "Dancing Script", cursive';
-    ctx.fillText((f.name ? f.name + ' — ' : '') + 'Sunset', FLYER_W - 70, FLYER_H - 46);
+    if (f.name) ctx.fillText(f.name, FLYER_W - 70, FLYER_H - 46);
     return c;
   }
   async function paintFlyer() {
     if (!flyer) return;
     flyer.name = $('flyerName').value.trim();
-    flyer.msg = $('flyerMsg').value.trim();
-    lsSet('sunset_flyer_nombre', flyer.name); lsSet('sunset_flyer_mensaje', flyer.msg);
+    const selMsg = $('flyerMsgSel').value;
+    $('flyerMsg').hidden = selMsg !== '*';
+    flyer.msg = selMsg === '*' ? $('flyerMsg').value.trim() : selMsg;
+    lsSet('sunset_flyer_nombre', flyer.name); lsSet('sunset_flyer_msgsel', selMsg); lsSet('sunset_flyer_mensaje', $('flyerMsg').value.trim());
     document.querySelectorAll('#flyerModal [data-m]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === flyer.mode)));
     $('flyerWhat').value = flyer.what;
     const c = await drawFlyer(flyer);
@@ -2497,7 +2500,9 @@
     });
     if (day === 6) flyer.what = 'hook';
     $('flyerName').value = lsGet('sunset_flyer_nombre', 'Richarh Rojas');
-    $('flyerMsg').value = lsGet('sunset_flyer_mensaje', '¡Gracias por acompañarnos!');
+    $('flyerMsg').value = lsGet('sunset_flyer_mensaje', '');
+    const savedSel = lsGet('sunset_flyer_msgsel', '¡Gracias por tu saludo!');
+    $('flyerMsgSel').value = Array.from($('flyerMsgSel').options).some((o) => o.value === savedSel) ? savedSel : '¡Gracias por tu saludo!';
     $('flyerShare').hidden = !(navigator.canShare && navigator.share);
     $('flyerModal').hidden = false;
     paintFlyer();
@@ -2509,6 +2514,7 @@
   $('flyerWhat').addEventListener('change', function () { flyer.what = this.value; paintFlyer(); });
   $('flyerName').addEventListener('input', debounce(paintFlyer, 400));
   $('flyerMsg').addEventListener('input', debounce(paintFlyer, 400));
+  $('flyerMsgSel').addEventListener('change', function () { paintFlyer(); if (this.value === '*') $('flyerMsg').focus(); });
   $('flyerClose').addEventListener('click', closeFlyer);
   $('flyerModal').addEventListener('click', function (e) { if (e.target === this) closeFlyer(); });
   $('flyerSave').addEventListener('click', function () {
