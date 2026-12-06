@@ -1016,7 +1016,7 @@
           const m = mastery(Y, word);
           const n = isMastery(Y, c, word) ? 1 : 0;
           const t = Y.themes[c];
-          const sq = el('button', 'sq ' + ((r + c) % 2 ? 'dark' : 'light'));
+          const sq = el('button', 'sq ' + ((r + c) % 2 ? 'dark' : 'light') + (n ? ' master' : ''));   // master: maestría del color, con anillo dorado
           const bloom = el('span', 'bloom');
           bloom.appendChild(window.SunsetTree.flowerSVG(treeOf(t.name).ink, m, n > 0));
           sq.appendChild(bloom);
@@ -1046,7 +1046,7 @@
       s.appendChild(document.createTextNode(t.name + ' · ' + treeOf(t.name).name));
       legend.appendChild(s);
     });
-    legend.appendChild(el('span', null, 'Centro dorado = maestría del color (la mejor de sus 7 palabras)'));
+    legend.appendChild(el('span', null, 'Anillo y centro dorados = maestría del color (la mejor de sus 7 palabras)'));
   }
 
   // ── Las siete palabras de la semana ──

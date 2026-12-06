@@ -250,8 +250,15 @@ main{padding:18px;display:flex;flex-direction:column;gap:20px;flex:1;}
 .sq{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2px;font-family:var(--sans);font-size:11px;font-weight:400;line-height:1.15;cursor:pointer;border:none;position:relative;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto;gap:1px;color:var(--txt);}
 .sq.light{background:#EED9B6;color:#2E1D0F;}.sq.dark{background:#B98962;color:#24150A;}
 .sq.light:hover,.sq.dark:hover{filter:brightness(1.07);}
-.sq.champ.empty::before{content:'\265B\FE0E';font-size:30px;line-height:1;opacity:.35;}
-.sq.champ.crown.empty::before{content:'\265A\FE0E';opacity:.8;color:#F2C94C;}
+/* La pieza siempre está: grande y tenue mientras la casilla espera, chica sobre el nombre cuando ya hay campeona (coronada). */
+.sq.champ::before{content:'\265B\FE0E';font-size:17px;line-height:1;opacity:.6;margin-bottom:2px;}
+.sq.champ.crown::before{content:'\265A\FE0E';color:#F2C94C;opacity:.95;}
+.sq.champ.empty::before{font-size:30px;opacity:.35;margin:0;}
+.sq.champ.crown.empty::before{opacity:.8;}
+/* Maestría del color: anillo dorado en la casilla */
+.sq.master{box-shadow:inset 0 0 0 3px #D9A227,inset 0 0 0 5px rgba(255,236,170,.55);}
+/* Borde suave a las flores, para que las claras (Blanco) se lean sobre la madera clara */
+.sq .bloom svg{filter:drop-shadow(0 0 .6px rgba(70,40,15,.9)) drop-shadow(0 1px 1px rgba(70,40,15,.25));}
 .sq .bloom{display:block;width:46%;aspect-ratio:1;flex-shrink:0;}
 .sq .bloom svg{width:100%;height:100%;display:block;}
 .sq .lbl{position:relative;}
@@ -259,7 +266,7 @@ main{padding:18px;display:flex;flex-direction:column;gap:20px;flex:1;}
 .sq.champ{background:#E6C47A;color:#3A2608;cursor:default;font-weight:500;}
 .sq.champ.dark{background:#C99A45;}
 .sq.champ.crown{background:#6E4A18;color:#FFE7A6;}
-.sq.champ .lbl small{color:inherit;opacity:.75;}
+.sq.champ .lbl small{color:inherit;opacity:.9;}
 .board-legend{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:11.5px;color:var(--txt3);}
 .board-legend span{display:flex;align-items:center;gap:5px;}
 .board-legend i{width:10px;height:10px;border-radius:50%;display:inline-block;}
