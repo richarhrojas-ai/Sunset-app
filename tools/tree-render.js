@@ -377,7 +377,9 @@
     o.scale(dpr, dpr);
     // Tronco más largo hacia abajo: la copa queda cerca del centro (donde el sol es más ancho) y la base,
     // cerca del borde inferior.
-    const form = Object.assign({}, FORMS.leafy, { thick: 1.45, trunkK: 1.55 });
+    // Copa: densidad de hojas, relleno de la cúpula y de los hombros, y profundidad de ramas.
+    const cr = Object.assign({ dens: 0.75, dome: 1, shoulder: 1, depth: 6, petal: 1 }, opts.crown || {});
+    const form = Object.assign({}, FORMS.leafy, { thick: 1.45, trunkK: 1.55, depth: cr.depth }, cr.form || {});
     const rand = rng(11);
     const base = cy + R * 0.84;
     const scale = R * 0.3;
@@ -389,13 +391,14 @@
     const flowers = pal ? pal.flowers : ['#5E3519', '#6C3F1F', '#7B4924', '#53301A'];
     const deepLeaves = pal ? pal.leaves : ['#3A200F', '#45260F'];
     const lightK = pal ? 0.18 : 0.35, lightC = pal ? '#FFFFFF' : '#9A6234';
-    const leafR = function () { return scale * (0.055 + rand() * 0.06) * form.petal; };
+    const leafR = function () { return scale * (0.055 + rand() * 0.06) * form.petal * cr.petal; };
     const bl = [];
-    const dens = 0.75;
+    const dens = cr.dens;
     tips.forEach(function (t) {
+      if (cr.skip && rand() < cr.skip) return;   // puntas sin hojas: dejan ver el sol entre las ramas
       const n = Math.round(form.bloom * dens * (0.6 + rand() * 0.8));
       for (let i = 0; i < n; i++) {
-        const spread = Math.max(scale * 0.12, t[2] * 0.9);
+        const spread = Math.max(scale * 0.12 * (cr.spread || 1), t[2] * 0.9 * (cr.spread || 1));
         bl.push([t[0] + (rand() - 0.5) * spread * 1.6, t[1] + (rand() - 0.5) * spread * 1.2 - spread * 0.2, leafR(), rand() < 0.2 ? deepLeaves[Math.floor(rand() * 2)] : flowers[Math.floor(rand() * 4)], rand() * Math.PI]);
       }
     });
@@ -406,7 +409,7 @@
     tips.forEach(function (t) {
       const room = lift(t[0]) * (0.7 + rand() * 0.3);
       if (room < scale * 0.04) return;
-      const k = Math.min(24, Math.round(form.bloom * dens * 0.45 * room / (scale * 0.3)));
+      const k = Math.min(24, Math.round(form.bloom * dens * 0.45 * cr.dome * room / (scale * 0.3)));
       for (let i = 0; i < k; i++) {
         bl.push([t[0] + (rand() - 0.5) * Math.max(scale * 0.17, t[2] * 1.3), t[1] - Math.pow(rand(), 0.85) * room, leafR(), rand() < 0.2 ? deepLeaves[0] : flowers[Math.floor(rand() * 4)], rand() * Math.PI]);
       }
@@ -415,7 +418,7 @@
     if (sideTips.length) {
       const baseY = sideTips.reduce(function (a, t) { return a + t[1]; }, 0) / sideTips.length;
       const shoulderCy = baseY - domeH * 0.3, shoulderRy = domeH * 0.55 + scale * 0.25;
-      const n = Math.round(tips.length * form.bloom * dens * 0.3);
+      const n = Math.round(tips.length * form.bloom * dens * 0.3 * cr.shoulder);
       for (let i = 0; i < n; i++) {
         const left = rand() < 0.5, th = (rand() - 0.5) * 2.2, d = 0.78 + 0.22 * Math.sqrt(rand());
         bl.push([domeCx + (left ? -1 : 1) * Math.cos(th) * domeRx * 1.02 * d, shoulderCy + Math.sin(th) * shoulderRy * d, leafR(), rand() < 0.25 ? deepLeaves[1] : flowers[Math.floor(rand() * 4)], rand() * Math.PI]);
