@@ -6,10 +6,15 @@
   body{width:1080px;height:1520px;position:relative;overflow:hidden;background:#f6f5f2;font-family:'Nunito',sans-serif;}
   /* Fondo: dos estilos, elegidos con SUNSET_BG ('sol' o 'limpio'). Ambos en armonía con el logo. */
   body.sol{background:#FFFFFF;}
-  .sun{display:none;position:absolute;left:50%;top:420px;width:960px;height:960px;margin-left:-480px;border-radius:50%;overflow:hidden;opacity:.13;
-    background:linear-gradient(to bottom,#E4442A 0%,#EC6630 30%,#F2903A 52%,#F6BC36 70%,#FBE78C 100%);}
+  .sun{display:none;position:absolute;left:50%;top:420px;width:960px;height:960px;margin-left:-480px;border-radius:50%;overflow:hidden;background:#FFFFFF;}
+  /* el color del sol va en una capa tenue sobre base blanca: así el árbol y las franjas quedan blancos aunque detrás haya halo */
+  .sun::before{content:'';position:absolute;inset:0;opacity:.17;background:linear-gradient(to bottom,#E4442A 0%,#EC6630 30%,#F2903A 52%,#F6BC36 70%,#FBE78C 100%);}
   .sun::after{content:'';position:absolute;left:0;right:0;top:56%;bottom:0;background:repeating-linear-gradient(to bottom,transparent 0 58px,#FFFFFF 58px 74px);}
   body.sol .sun{display:block;}
+  /* Halo del sol de fondo: una luz cálida que se abre más allá del círculo y cubre la hoja */
+  .halo{display:none;position:absolute;left:50%;top:900px;width:2200px;height:2200px;margin:-1100px 0 0 -1100px;border-radius:50%;
+    background:radial-gradient(circle,rgba(242,144,58,.16) 0%,rgba(242,144,58,.13) 22%,rgba(246,188,54,.08) 34%,rgba(248,208,60,.04) 46%,rgba(248,208,60,0) 62%);}
+  body.sol .halo{display:block;}
   .sil{position:absolute;left:-91px;top:-46px;}   /* el árbol del logo en blanco, a la misma escala que este sol */
   body.sol .glow{position:absolute;left:0;right:0;top:0;height:520px;background:radial-gradient(circle at 50% 22%,rgba(246,170,60,.16),transparent 55%);}
   body.limpio{background:#FBF7F0;}
@@ -34,7 +39,7 @@
   .firma span{font-family:'Nanum Pen Script',cursive;font-weight:400;font-size:56px;line-height:1.1;display:block;transform:skewX(-17deg);}   /* la letra más parecida a la de Richarh, con su inclinación a la derecha */
   .firma svg{display:block;margin:2px auto 0 104px;}
 </style></head><body>
-<div class="sun"><canvas class="sil"></canvas></div><div class="glow"></div><div class="band"></div>
+<div class="halo"></div><div class="sun"><canvas class="sil"></canvas></div><div class="glow"></div><div class="band"></div>
 <div class="wrap">
   <img class="logo" src="../../public/images/logo-grande.webp" alt="">
   <div class="word">Sunset</div>
