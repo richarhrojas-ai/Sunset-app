@@ -428,7 +428,8 @@
     bl.forEach(function (b) { yHi = Math.min(yHi, b[1]); yLo = Math.max(yLo, b[1]); });
     // La copa roja se funde con el sol: se le da un contorno blanco fino. Se dibuja en una capa aparte,
     // se dilata en blanco y se pone debajo de la copa.
-    const outline = opts.color === 'Rojo';
+    // El bronce lleva un borde café oscuro que lo recorta en tamaño chico.
+    const outline = opts.color === 'Rojo' ? '#FFFFFF' : (!pal ? '#2E180B' : null);
     let lc = o;
     if (outline) {
       const lay = document.createElement('canvas');
@@ -443,10 +444,10 @@
     if (outline) {
       const lay = lc.canvas, line = document.createElement('canvas');
       line.width = line.height = off.width;
-      const l = line.getContext('2d'), w = Math.max(0.6, R * 0.007 * dpr);
+      const l = line.getContext('2d'), w = outline === '#FFFFFF' ? Math.max(0.6, R * 0.007 * dpr) : Math.max(0.8, R * 0.012 * dpr);
       for (let a = 0; a < 16; a++) l.drawImage(lay, Math.cos(a * Math.PI / 8) * w, Math.sin(a * Math.PI / 8) * w);
       l.globalCompositeOperation = 'source-in';
-      l.fillStyle = '#FFFFFF'; l.fillRect(0, 0, line.width, line.height);
+      l.fillStyle = outline; l.fillRect(0, 0, line.width, line.height);
       o.save(); o.setTransform(1, 0, 0, 1, 0, 0);
       o.drawImage(line, 0, 0); o.drawImage(lay, 0, 0);
       o.restore();
