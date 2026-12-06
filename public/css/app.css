@@ -57,7 +57,12 @@ button{font-family:inherit;color:inherit;}
 .tree-name{font-size:15px;font-weight:300;letter-spacing:.08em;color:rgba(255,255,255,.88);}
 .tree-name{white-space:nowrap;}
 .tree-name i{display:block;margin-top:2px;font-size:13px;opacity:.78;}   /* nombre científico siempre debajo, igual en todos los árboles */
-.week-controls{display:flex;align-items:center;gap:8px;flex-shrink:0;margin-bottom:56px;}   /* debajo va la firma con su garabato */
+/* Flechas de semana a los lados, a media altura de la portada (como un carrusel); abajo a la derecha queda la firma. */
+.hero>.week-controls{position:absolute;left:12px;right:12px;top:50%;transform:translateY(-50%);z-index:2;display:flex;align-items:center;justify-content:space-between;pointer-events:none;}
+.week-controls>*{pointer-events:auto;}
+.dim-cap:not([hidden]) ~ .week-controls{visibility:hidden;}   /* mientras se lee la palabra, las flechas no la tapan */
+@media (min-width:960px){.hero>.week-controls{top:68%;z-index:6;}}   /* en pantalla ancha, debajo de la frase del día */
+.week-controls .today-btn{position:absolute;right:0;top:calc(100% + 10px);}
 .nav-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);background:color-mix(in srgb,var(--bg-top) 45%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;}
 .nav-btn:hover{border-color:var(--gold);box-shadow:0 0 14px rgba(240,168,48,.35);}
 .nav-btn:disabled{opacity:.3;cursor:default;box-shadow:none;border-color:var(--line2);}
