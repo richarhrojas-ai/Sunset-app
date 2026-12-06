@@ -351,12 +351,9 @@
     ctx.fillStyle = g; ctx.fillRect(cx - R, cy - R, R * 2, R * 1.1);
     const bands = ['#F39A3A', '#F6BC36', '#F8D03C', '#F9DC58', '#FBE78C'];
     const top = cy + R * 0.1, bandH = (R * 0.9) / bands.length, gap = Math.max(0.7, R * 0.045);
-    // Con opts.color, las líneas que cortan el sol toman el color de la copa (en el blanco, casi puro).
-    const cut = opts.color && TREES[opts.color];
-    if (cut) {
-      ctx.fillStyle = opts.color === 'Blanco' ? '#FFFFFF' : cut.flowers[0];
-      ctx.fillRect(cx - R, top, R * 2, R * 0.9 + gap);
-    }
+    // Las líneas que cortan el sol van en blanco, en todos los colores de árbol: dan armonía al conjunto.
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(cx - R, top, R * 2, R * 0.9 + gap);
     bands.forEach(function (c, i) {
       ctx.fillStyle = c;
       ctx.fillRect(cx - R, top + i * bandH + gap, R * 2, bandH - gap);
