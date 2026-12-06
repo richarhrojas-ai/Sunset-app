@@ -443,7 +443,7 @@
     if (outline) {
       const lay = lc.canvas, line = document.createElement('canvas');
       line.width = line.height = off.width;
-      const l = line.getContext('2d'), w = Math.max(1, R * 0.014 * dpr);
+      const l = line.getContext('2d'), w = Math.max(0.6, R * 0.007 * dpr);
       for (let a = 0; a < 16; a++) l.drawImage(lay, Math.cos(a * Math.PI / 8) * w, Math.sin(a * Math.PI / 8) * w);
       l.globalCompositeOperation = 'source-in';
       l.fillStyle = '#FFFFFF'; l.fillRect(0, 0, line.width, line.height);
