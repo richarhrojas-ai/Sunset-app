@@ -2412,7 +2412,7 @@
     const ink = night ? '#ffffff' : '#1d1428';
     const soft = night ? 'rgba(255,255,255,.78)' : 'rgba(29,20,40,.72)';
     const gold = night ? '#f2c94c' : '#8a5a00';
-    try { await Promise.all(['italic 300 46px Jost', 'italic 500 50px Jost', '400 30px Jost', '800 44px Nunito', '700 44px "Dancing Script"'].map((x) => document.fonts.load(x))); } catch (e) { /* fuentes del sistema */ }
+    try { await Promise.all(['italic 300 46px Jost', 'italic 500 50px Jost', '400 30px Jost', '800 44px Nunito', '52px "Nanum Pen Script"'].map((x) => document.fonts.load(x))); } catch (e) { /* fuentes del sistema */ }
     const c = document.createElement('canvas');
     c.width = FLYER_W; c.height = FLYER_H;
     const ctx = c.getContext('2d');
@@ -2467,11 +2467,47 @@
     const d = f.date;
     ctx.fillStyle = soft; ctx.font = '400 22px Jost, sans-serif'; spacing(4);
     ctx.fillText((WEEKDAYS[d.getDay()] + ', ' + d.getDate() + ' de ' + MONTHS[d.getMonth()] + ' de ' + d.getFullYear()).toUpperCase(), FLYER_W / 2, y + 100);
-    // Firma.
-    ctx.textAlign = 'right'; ctx.fillStyle = ink; spacing(0);
-    ctx.font = '700 40px "Dancing Script", cursive';
-    if (f.name) ctx.fillText(f.name, FLYER_W - 70, FLYER_H - 46);
+    // Firma (la de Richarh, la misma del encabezado y de la lámina del sistema).
+    spacing(0);
+    if (f.name) drawSignature(ctx, f.name, FLYER_W - 64, FLYER_H - 96, 52, ink);
     return c;
+  }
+  // La firma de Richarh dibujada en un lienzo: letra Nanum Pen Script inclinada a la derecha, las R y la j hechas a mano,
+  // la r pequeña y el garabato (un 2 con base de Z) debajo. Mismos trazos y proporciones que el SVG del encabezado.
+  // Si el nombre es otro, se escribe con la misma letra e inclinación. (xr, base) = borde derecho y línea base; s = tamaño.
+  const SIG_R = new Path2D('M-3.5 21 C-1.5 10 7 3 15.5 3.5 C24 4 27 10.5 21.8 16.2 C18.5 19.8 13 21.4 9.3 21 C15.5 21.2 20.5 24.5 21 30.5 C21.5 35.5 21.8 39.5 22.2 43.5 M10 6.5 C9.6 19 9.2 31 8.8 43');
+  const SIG_J = new Path2D('M2.8 15.2 L7.6 14.6 M5.6 23.5 C5.4 31 5.2 38 5 47');
+  const SIG_Z = new Path2D('M8 11.5 C12 6.5 22 4.8 32 5 C43 5.3 46 10 40.5 16.5 C32 25.5 16 37 8 43 C2.5 47.5 4 52.5 10 52 C28 51.3 60 50.5 102 49.4');
+  function drawSignature(ctx, name, xr, base, s, color) {
+    const own = /^richarh\s+rojas$/i.test(name.trim());
+    const font = (k) => { ctx.font = (s * k) + 'px "Nanum Pen Script", cursive'; };
+    // Piezas: texto [t, escala] o trazo ['R'|'J'].
+    const parts = own ? ['R', ['icha', 1], ['r', 0.8], ['h ', 1], 'R', ['o', 1], 'J', ['as', 1]] : [[name, 1]];
+    const adv = (p) => p === 'R' ? 0.607 * s : p === 'J' ? 0.25 * s : (font(p[1]), ctx.measureText(p[0]).width);
+    const W = parts.reduce((a, p) => a + adv(p), 0);
+    const x0 = xr - W;
+    ctx.save();
+    ctx.fillStyle = ctx.strokeStyle = color; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    // Inclinación (skewX −17°) alrededor del centro de la línea, como en el CSS.
+    const cy = base - 0.375 * s, k = Math.tan(17 * Math.PI / 180);
+    ctx.save(); ctx.translate(0, cy); ctx.transform(1, 0, -k, 1, 0, 0); ctx.translate(0, -cy);
+    let x = x0;
+    parts.forEach((p) => {
+      if (p === 'R' || p === 'J') {
+        const R = p === 'R', sc = (R ? 0.0225 : 0.0214) * s;
+        ctx.save(); ctx.translate(x + (R ? 0.0735 : 0.018) * s, base - 1.018 * s + (R ? 0 : 0.0275 * s)); ctx.scale(sc, sc);
+        ctx.lineWidth = 2.5; ctx.stroke(R ? SIG_R : SIG_J); ctx.restore();
+      } else { font(p[1]); ctx.fillText(p[0], x, base); }
+      x += adv(p);
+    });
+    ctx.restore();
+    if (own) {   // el garabato no va inclinado: así está en la firma
+      const sc = 0.01721 * s;
+      ctx.translate(x0 + 1.857 * s, base + 0.089 * s); ctx.scale(sc, sc);
+      ctx.lineWidth = 3.4; ctx.stroke(SIG_Z);
+    }
+    ctx.restore();
   }
   async function paintFlyer() {
     if (!flyer) return;

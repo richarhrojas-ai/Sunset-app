@@ -57,7 +57,7 @@ button{font-family:inherit;color:inherit;}
 .tree-name{font-size:15px;font-weight:300;letter-spacing:.08em;color:rgba(255,255,255,.88);}
 .tree-name{white-space:nowrap;}
 .tree-name i{display:block;margin-top:2px;font-size:13px;opacity:.78;}   /* nombre científico siempre debajo, igual en todos los árboles */
-.week-controls{display:flex;align-items:center;gap:8px;flex-shrink:0;margin-bottom:28px;}
+.week-controls{display:flex;align-items:center;gap:8px;flex-shrink:0;margin-bottom:56px;}   /* debajo va la firma con su garabato */
 .nav-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);background:color-mix(in srgb,var(--bg-top) 45%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;}
 .nav-btn:hover{border-color:var(--gold);box-shadow:0 0 14px rgba(240,168,48,.35);}
 .nav-btn:disabled{opacity:.3;cursor:default;box-shadow:none;border-color:var(--line2);}
@@ -65,7 +65,14 @@ button{font-family:inherit;color:inherit;}
 .today-btn{font-size:11px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;padding:10px 14px;border-radius:20px;border:1px solid var(--line2);background:color-mix(in srgb,var(--bg-top) 45%,transparent);color:#fff;cursor:pointer;}
 .today-btn:hover{border-color:var(--gold);}
 .nav-btn:focus-visible,.today-btn:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px;}
-.signature{position:absolute!important;right:22px;bottom:9px;font-family:'Dancing Script',cursive;font-size:23px;color:rgba(255,255,255,.82);pointer-events:none;}
+.signature{position:absolute!important;right:22px;bottom:4px;font-family:'Nanum Pen Script',cursive;font-size:25px;line-height:1.1;color:rgba(255,255,255,.82);pointer-events:none;}
+/* La firma de Richarh: letra Nanum Pen Script inclinada, R y j dibujadas a mano, r pequeña y el garabato (2 y Z) debajo. Medidas en em. */
+.signature span{display:block;white-space:nowrap;transform:skewX(-17deg);}
+.signature span i{font-style:normal;font-size:.8em;}
+.signature svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;overflow:visible;}
+.signature .sR{display:inline-block;width:.68em;height:1.125em;vertical-align:-.107em;margin:0 -.143em 0 .071em;stroke-width:2.5;}
+.signature .sJ{display:inline-block;width:.214em;height:1.125em;vertical-align:-.107em;margin:0 .018em;stroke-width:2.5;}
+.signature .sZ{display:block;width:1.893em;height:1em;margin:-.179em 0 0 1.857em;stroke-width:3.4;}
 
 /* ── LAS SIETE PALABRAS: solo los íconos; la palabra aparece al tocar ── */
 .dims{position:relative;display:flex;gap:6px;padding:8px 14px 6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
