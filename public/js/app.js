@@ -2445,8 +2445,18 @@
     // Mensaje, texto, referencia y fecha (en un bloque centrado); la firma queda siempre abajo.
     const t = flyerText(f);
     ctx.textAlign = 'center';
-    const msgY = IMG_H + 20;   // el «Gracias» va pegado al árbol
-    if (f.msg) { ctx.fillStyle = gold; ctx.font = 'italic 500 50px Jost, sans-serif'; spacing(0); ctx.fillText(f.msg, FLYER_W / 2, msgY); }
+    let msgY = IMG_H + 20;   // el «Gracias» va pegado al árbol
+    spacing(0);
+    // Con destinatario, su nombre va arriba, sobre el suelo del paisaje (ahí hay aire), y el agradecimiento debajo.
+    if (f.to) {
+      let ns = 46; do { ctx.font = 'italic 400 ' + ns + 'px Jost, sans-serif'; ns -= 2; } while (ctx.measureText(f.to).width > 960 && ns > 30);
+      ctx.fillStyle = ink; ctx.fillText(f.to, FLYER_W / 2, f.msg ? IMG_H - 4 : msgY);
+      if (f.msg) msgY += 34;
+    }
+    if (f.msg) {
+      let ms = 50; do { ctx.font = 'italic 500 ' + ms + 'px Jost, sans-serif'; ms -= 2; } while (ctx.measureText(f.msg).width > 960 && ms > 34);
+      ctx.fillStyle = gold; ctx.fillText(f.msg, FLYER_W / 2, msgY);
+    }
     const AREA_TOP = msgY + 50, AREA_BOT = FLYER_H - 215;   // etiqueta + frase + cita + fecha; abajo, aire hasta la firma
     let size = 46, lines, lh;
     const head = t.label ? 62 : 0;                          // la etiqueta, arriba
@@ -2519,6 +2529,7 @@
     const selMsg = $('flyerMsgSel').value;
     $('flyerMsg').hidden = selMsg !== '*';
     flyer.msg = selMsg === '*' ? $('flyerMsg').value.trim() : selMsg;
+    flyer.to = $('flyerTo').value.trim();
     lsSet('sunset_flyer_nombre', flyer.name); lsSet('sunset_flyer_msgsel', selMsg); lsSet('sunset_flyer_mensaje', $('flyerMsg').value.trim());
     document.querySelectorAll('#flyerModal [data-m]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === flyer.mode)));
     $('flyerWhat').value = flyer.what;
@@ -2526,8 +2537,14 @@
     flyer.canvas = c;
     try { $('flyerImg').src = c.toDataURL('image/png'); } catch (e) { $('flyerImg').removeAttribute('src'); toast('No se pudo generar la imagen en este navegador'); }
   }
-  function openFlyer(YY, w, day, date) {
-    flyer = { YY: YY, w: w, day: day, date: new Date(date), mode: themeNow() === 'day' ? 'day' : 'night', what: 'hoy' };
+  const isoDay = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  // Pone el flyer en una fecha (cualquier día del año, para prepararlo de antemano) y arma las opciones de texto de ese día.
+  function setFlyerDate(date) {
+    const loc = locateDate(date);
+    const YY = loc.Y, w = Math.max(1, loc.week);
+    const day = Math.floor((utcDay(date) - utcDay(dateOf(YY, w, 0))) / DAY_MS);
+    const keep = flyer.what;
+    Object.assign(flyer, { YY: YY, w: w, day: Math.max(0, Math.min(6, day)), date: dateOf(YY, w, Math.max(0, Math.min(6, day))) });
     // Solo las opciones con texto (el sábado, «Frase de hoy» serían las preguntas: se ofrece igual, pero sin texto vacío).
     const sel = $('flyerWhat');
     sel.textContent = '';
@@ -2536,7 +2553,16 @@
       if (!String(flyerRaw(tmp).raw || '').trim()) return;
       const op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; sel.appendChild(op);
     });
-    if (day === 6) flyer.what = 'hook';
+    const has = (v) => Array.from(sel.options).some((o) => o.value === v);
+    flyer.what = keep && has(keep) ? keep : (flyer.day === 6 && has('hook') ? 'hook' : (sel.options[0] ? sel.options[0].value : 'hoy'));
+    $('flyerDate').value = isoDay(flyer.date);
+  }
+  function openFlyer(YY, w, day, date) {
+    flyer = { mode: themeNow() === 'day' ? 'day' : 'night', what: null };
+    const first = YEARS[0], last = YEARS[YEARS.length - 1];
+    $('flyerDate').min = isoDay(dateOf(first, 1, 0)); $('flyerDate').max = isoDay(dateOf(last, last.weeks.length, 6));
+    setFlyerDate(new Date(date));
+    $('flyerTo').value = '';
     $('flyerName').value = lsGet('sunset_flyer_nombre', 'Richarh Rojas');
     $('flyerMsg').value = lsGet('sunset_flyer_mensaje', '');
     const savedSel = lsGet('sunset_flyer_msgsel', '¡Gracias por tu saludo!');
@@ -2550,6 +2576,13 @@
   const flyerFile = () => 'sunset-flyer-' + flyer.date.getFullYear() + '-' + String(flyer.date.getMonth() + 1).padStart(2, '0') + '-' + String(flyer.date.getDate()).padStart(2, '0') + '.png';
   document.querySelectorAll('#flyerModal [data-m]').forEach((b) => b.addEventListener('click', () => { flyer.mode = b.dataset.m; paintFlyer(); }));
   $('flyerWhat').addEventListener('change', function () { flyer.what = this.value; paintFlyer(); });
+  $('flyerDate').addEventListener('change', function () {
+    if (!flyer || !this.value) return;
+    const d = new Date(this.value + 'T12:00:00');
+    if (isNaN(d)) return;
+    setFlyerDate(d); paintFlyer();
+  });
+  $('flyerTo').addEventListener('input', debounce(paintFlyer, 400));
   $('flyerName').addEventListener('input', debounce(paintFlyer, 400));
   $('flyerMsg').addEventListener('input', debounce(paintFlyer, 400));
   $('flyerMsgSel').addEventListener('change', function () { paintFlyer(); if (this.value === '*') $('flyerMsg').focus(); });

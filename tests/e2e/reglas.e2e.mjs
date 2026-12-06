@@ -184,6 +184,13 @@ test('flyer para compartir: elige el texto, cambia Noche y Día, y se descarga',
   await p.waitForFunction((b) => document.getElementById('flyerImg').src !== b, before);
   const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#flyerSave')]);
   assert.equal(dl.suggestedFilename(), 'sunset-flyer-2027-01-13.png');
+  // Se puede preparar de antemano: otra fecha del año y un destinatario.
+  const prev = await p.getAttribute('#flyerImg', 'src');
+  await p.fill('#flyerDate', '2027-03-10'); await p.dispatchEvent('#flyerDate', 'change');
+  await p.fill('#flyerTo', 'Juan Pérez');
+  await p.waitForFunction((b) => document.getElementById('flyerImg').src !== b, prev);
+  const [dl2] = await Promise.all([p.waitForEvent('download'), p.click('#flyerSave')]);
+  assert.equal(dl2.suggestedFilename(), 'sunset-flyer-2027-03-10.png');
   await p.click('#flyerClose');
   assert.ok(await p.isHidden('#flyerModal'));
   assert.deepEqual(p.errors, []);
