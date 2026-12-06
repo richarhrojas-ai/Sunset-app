@@ -381,7 +381,11 @@
     const tips = growTree(o, rand, cx, base, scale, form, BARK);
     // Copa con el mismo método que los árboles de los paisajes (hojas que nacen de cada punta, cúpula suave
     // arriba y costados redondeados), en bronce y un poco menos densa para que se lea limpia.
-    const flowers = ['#5E3519', '#6C3F1F', '#7B4924', '#53301A'], deepLeaves = ['#3A200F', '#45260F'];
+    // Por defecto en bronce; con opts.color la copa toma los colores del árbol de esa semana.
+    const pal = opts.color && TREES[opts.color];
+    const flowers = pal ? pal.flowers : ['#5E3519', '#6C3F1F', '#7B4924', '#53301A'];
+    const deepLeaves = pal ? pal.leaves : ['#3A200F', '#45260F'];
+    const lightK = pal ? 0.18 : 0.35, lightC = pal ? '#FFFFFF' : '#9A6234';
     const leafR = function () { return scale * (0.055 + rand() * 0.06) * form.petal; };
     const bl = [];
     const dens = 0.75;
@@ -421,7 +425,7 @@
     bl.forEach(function (b) { yHi = Math.min(yHi, b[1]); yLo = Math.max(yLo, b[1]); });
     bl.forEach(function (b) {
       const hi = Math.max(0, 1 - (b[1] - yHi) / Math.max(1, yLo - yHi));
-      const c = deep.has(b[3]) ? b[3] : mixHex(b[3], '#9A6234', hi * 0.35);
+      const c = deep.has(b[3]) ? b[3] : mixHex(b[3], lightC, hi * lightK);
       drawLeaf(o, b[0], b[1], b[2] * 1.15, c, b[4]);
     });
     // Medir y encajar: la copa entra en el ancho y la altura del sol, apoyada en la misma base.
