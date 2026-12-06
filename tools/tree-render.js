@@ -439,6 +439,19 @@
       lay.width = lay.height = off.width;
       lc = lay.getContext('2d'); lc.scale(dpr, dpr);
     }
+    // Claros: en algunos puntos del medio de la copa no hay hojas; el borde del claro lo forman las mismas
+    // hojas y por ahí pasa la luz del sol (y se ven las ramas).
+    const H = [];
+    if (cr.holes) {
+      const hr = rng(cr.seed || 5), ys = yLo - yHi;
+      for (let i = 0; i < cr.holes; i++) {
+        H.push([domeCx + (hr() - 0.5) * 2 * domeRx * 0.48, yHi + ys * (0.38 + hr() * 0.42), scale * (0.05 + hr() * 0.04) * (cr.holeK || 1), 0.55 + hr() * 0.3]);
+      }
+      for (let k = bl.length - 1; k >= 0; k--) {
+        const b = bl[k];
+        if (H.some(function (h) { const rr = h[2] + b[2] * 1.1, dx = (b[0] - h[0]) / rr, dy = (b[1] - h[1]) / (rr * h[3]); return dx * dx + dy * dy < 1; })) bl.splice(k, 1);
+      }
+    }
     bl.forEach(function (b) {
       const hi = Math.max(0, 1 - (b[1] - yHi) / Math.max(1, yLo - yHi));
       const c = deep.has(b[3]) ? b[3] : mixHex(b[3], lightC, hi * lightK);
@@ -451,6 +464,9 @@
       for (let a = 0; a < 16; a++) l.drawImage(lay, Math.cos(a * Math.PI / 8) * w, Math.sin(a * Math.PI / 8) * w);
       l.globalCompositeOperation = 'source-in';
       l.fillStyle = outline; l.fillRect(0, 0, line.width, line.height);
+      // El contorno es solo de afuera: dentro de los claros no se dibuja (los bordean las hojas mismas).
+      l.globalCompositeOperation = 'destination-out'; l.setTransform(dpr, 0, 0, dpr, 0, 0);
+      H.forEach(function (h) { l.beginPath(); l.ellipse(h[0], h[1], h[2] * 1.6, h[2] * h[3] * 1.6, 0, 0, Math.PI * 2); l.fill(); });
       o.save(); o.setTransform(1, 0, 0, 1, 0, 0);
       o.drawImage(line, 0, 0); o.drawImage(lay, 0, 0);
       o.restore();
