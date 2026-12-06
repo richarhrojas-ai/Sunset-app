@@ -9,7 +9,7 @@
   .wrap{position:relative;padding:44px 60px 0;text-align:center;}
   .logo{width:210px;height:210px;display:block;margin:0 auto -20px;}
   .word{font-weight:900;font-size:54px;color:#2A2522;letter-spacing:.5px;line-height:1;}
-  .slogan{font-family:'Jost',sans-serif;font-weight:300;font-size:19px;letter-spacing:.06em;color:#3b3532;margin-top:6px;line-height:1.3;}
+  .slogan{font-family:'Jost',sans-serif;font-weight:300;font-size:19px;letter-spacing:.3em;text-transform:uppercase;color:#3b3532;margin-top:6px;line-height:1.3;}
   .grid{display:grid;gap:40px 0;margin-top:40px;}
   .row{display:flex;justify-content:center;gap:110px;}
   .row.three{gap:56px;}
@@ -25,24 +25,18 @@
 <div class="wrap">
   <img class="logo" src="../../public/images/logo-grande.webp" alt="">
   <div class="word">Sunset</div>
-  <div class="slogan">Soluciones prácticas a<br>problemas complicados</div>
+  <div class="slogan">Soluciones Prácticas</div>
   <div class="grid" id="grid"></div>
 </div>
 <div class="firma"><span>Richarh Rojas</span>
   <svg width="60" height="44" viewBox="0 0 60 44" fill="none" stroke="#2A2522" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M7 11 C16 6 30 5 41 7 C49 8.5 49 13 43 17 L19 33 C12 37.5 13 40.5 21 39 C31 37 43 37 55 40"/>
+    <path d="M6 12 C14 8 28 6 39 8.5 C46 10 45.5 13.5 40 17.5 C32 23 23 29 17 33.5 C11.5 37.5 14 40.5 22 38.6 C32 36.4 44 37.2 57 41.5"/>
   </svg>
 </div>
 <script>
-const D = [
-  ['Regalo de Dios', ['Camino','Energía','Provisión','Armadura','Entorno','Tiempo','Sabiduría']],
-  ['Prioridad', ['Mi vida','Familia','Empresa','Trabajo','Núcleo','Amigos','Hermanos']],
-  ['Tema de interés', ['Liderazgo','Espiritual','Finanzas','Crecimiento','Relaciones','Estrategias','Vida Cristiana']],
-  ['Desafío', ['Creativo','Humilde','Constante','Valiente','Alegre','Atleta','Social']],
-  ['Valor', ['Responsabilidad','Amor','Integridad','Gratitud','Respeto','Disciplina','Solidaridad']],
-  ['Estrategia', ['Proactividad','Diligencia','Delegación','Indumentaria','Apalancamiento','Ahorro de tiempo','Equipo de auxilio']],
-  ['Sistema', ['Apertura','Estratégico','Estructura','Táctica','Finales','Profilaxis','Ataque']],
-];
+// Las dimensiones y palabras vienen de la app (render.cjs las inyecta desde netlify/content/data.mjs).
+const FULL = { 'Ahorro T.': 'Ahorro de Tiempo', 'Equipo Aux.': 'Equipo de Auxilio', 'V. Cristiana': 'Vida Cristiana' };
+const D = window.SUNSET_BOARD.dimensions.map((d, i) => [d, window.SUNSET_BOARD.board[i].map(w => FULL[w] || w)]);
 const rows = [[0,1],[2,3,4],[5,6]], g = document.getElementById('grid');
 rows.forEach(r => { const row = document.createElement('div'); row.className = 'row' + (r.length === 3 ? ' three' : '');
   r.forEach(i => { const d = document.createElement('div'); d.className = 'dim';
