@@ -2420,7 +2420,7 @@
     // Arriba, centrado como el logo de la app: el dibujo, «Sunset» y «SOLUCIONES PRÁCTICAS».
     const base = night ? bg.top : bg.low;
     ctx.fillStyle = base; ctx.fillRect(0, 0, FLYER_W, FLYER_H);
-    const IMG_TOP = 252, IMG_BOT = 830;
+    const IMG_TOP = 280, IMG_BOT = 800;
     // Paisaje ancho de la semana, recortado alrededor del árbol (cabe entero, con cielo a los lados).
     try {
       const img = await loadImg('images/trees/' + color + '-wide' + (night ? '' : '-day') + '.webp');
@@ -2437,17 +2437,17 @@
     const fade = ctx.createLinearGradient(0, IMG_BOT - 170, 0, IMG_BOT + 2);
     fade.addColorStop(0, clear(base)); fade.addColorStop(1, base);
     ctx.fillStyle = fade; ctx.fillRect(0, IMG_BOT - 170, FLYER_W, 172);
-    try { const logo = await loadImg('images/logo-grande.webp'); ctx.drawImage(logo, FLYER_W / 2 - 66, 34, 132, 132); } catch (e) { /* */ }
+    try { const logo = await loadImg('images/logo-grande.webp'); ctx.drawImage(logo, FLYER_W / 2 - 92, 16, 184, 184); } catch (e) { /* */ }
     ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-    ctx.fillStyle = ink; ctx.font = '800 58px Nunito, sans-serif'; spacing(0); ctx.fillText('Sunset', FLYER_W / 2, 204);
-    ctx.fillStyle = soft; ctx.font = '400 19px Jost, sans-serif'; spacing(7); ctx.fillText('SOLUCIONES PRÁCTICAS', FLYER_W / 2 + 3, 237);
+    ctx.fillStyle = ink; ctx.font = '800 58px Nunito, sans-serif'; spacing(0); ctx.fillText('Sunset', FLYER_W / 2, 236);
+    ctx.fillStyle = soft; ctx.font = '400 19px Jost, sans-serif'; spacing(7); ctx.fillText('SOLUCIONES PRÁCTICAS', FLYER_W / 2 + 3, 269);
     const IMG_H = IMG_BOT;
     // Mensaje, texto, referencia y fecha (en un bloque centrado); la firma queda siempre abajo.
     const t = flyerText(f);
     ctx.textAlign = 'center';
-    const msgY = IMG_H + 40;
+    const msgY = IMG_H + 20;   // el «Gracias» va pegado al árbol
     if (f.msg) { ctx.fillStyle = gold; ctx.font = 'italic 500 50px Jost, sans-serif'; spacing(0); ctx.fillText(f.msg, FLYER_W / 2, msgY); }
-    const AREA_TOP = msgY + 50, AREA_BOT = FLYER_H - 150;   // espacio para frase + referencia + fecha
+    const AREA_TOP = msgY + 50, AREA_BOT = FLYER_H - 215;   // aire entre la fecha y la firma   // espacio para frase + referencia + fecha
     let size = 46, lines, lh;
     const tail = 110;                                       // referencia y fecha
     do {
