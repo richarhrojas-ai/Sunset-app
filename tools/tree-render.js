@@ -426,11 +426,31 @@
     bl.sort(function (a, b) { return (deep.has(b[3]) ? 1 : 0) - (deep.has(a[3]) ? 1 : 0); });
     let yHi = Infinity, yLo = -Infinity;
     bl.forEach(function (b) { yHi = Math.min(yHi, b[1]); yLo = Math.max(yLo, b[1]); });
+    // La copa roja se funde con el sol: se le da un contorno blanco fino. Se dibuja en una capa aparte,
+    // se dilata en blanco y se pone debajo de la copa.
+    const outline = opts.color === 'Rojo';
+    let lc = o;
+    if (outline) {
+      const lay = document.createElement('canvas');
+      lay.width = lay.height = off.width;
+      lc = lay.getContext('2d'); lc.scale(dpr, dpr);
+    }
     bl.forEach(function (b) {
       const hi = Math.max(0, 1 - (b[1] - yHi) / Math.max(1, yLo - yHi));
       const c = deep.has(b[3]) ? b[3] : mixHex(b[3], lightC, hi * lightK);
-      drawLeaf(o, b[0], b[1], b[2] * 1.15, c, b[4]);
+      drawLeaf(lc, b[0], b[1], b[2] * 1.15, c, b[4]);
     });
+    if (outline) {
+      const lay = lc.canvas, line = document.createElement('canvas');
+      line.width = line.height = off.width;
+      const l = line.getContext('2d'), w = Math.max(1, R * 0.014 * dpr);
+      for (let a = 0; a < 16; a++) l.drawImage(lay, Math.cos(a * Math.PI / 8) * w, Math.sin(a * Math.PI / 8) * w);
+      l.globalCompositeOperation = 'source-in';
+      l.fillStyle = '#FFFFFF'; l.fillRect(0, 0, line.width, line.height);
+      o.save(); o.setTransform(1, 0, 0, 1, 0, 0);
+      o.drawImage(line, 0, 0); o.drawImage(lay, 0, 0);
+      o.restore();
+    }
     // Medir y encajar: la copa entra en el ancho y la altura del sol, apoyada en la misma base.
     const px = o.getImageData(0, 0, off.width, off.height).data;
     let bx0 = off.width, bx1 = 0, by0 = off.height;
