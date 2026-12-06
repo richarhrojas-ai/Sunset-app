@@ -2386,9 +2386,9 @@
     const m = raw.match(/^([\s\S]*?)\s+—\s+([^—]+)$/);
     const sig = m && m[2].length <= 60 && /^[A-ZÁÉÍÓÚÑ0-9]/.test(m[2].trim());
     let text = sig ? m[1] : raw, ref = sig ? m[2].trim() : '';
-    if (!ref) ref = src.label;
     text = text.replace(/^[“"«]\s*|\s*[”"»]$/g, '').trim();
-    return { text: text, ref: ref };
+    // La etiqueta (@Desafío, @Consejo…) va antes de la frase, como título; la cita o el autor, después.
+    return { text: text, ref: ref, label: ref ? '' : src.label };
   }
   function loadImg(src) {
     return new Promise(function (res, rej) { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
@@ -2447,26 +2447,30 @@
     ctx.textAlign = 'center';
     const msgY = IMG_H + 20;   // el «Gracias» va pegado al árbol
     if (f.msg) { ctx.fillStyle = gold; ctx.font = 'italic 500 50px Jost, sans-serif'; spacing(0); ctx.fillText(f.msg, FLYER_W / 2, msgY); }
-    const AREA_TOP = msgY + 50, AREA_BOT = FLYER_H - 215;   // aire entre la fecha y la firma   // espacio para frase + referencia + fecha
+    const AREA_TOP = msgY + 50, AREA_BOT = FLYER_H - 215;   // etiqueta + frase + cita + fecha; abajo, aire hasta la firma
     let size = 46, lines, lh;
-    const tail = 110;                                       // referencia y fecha
+    const head = t.label ? 62 : 0;                          // la etiqueta, arriba
+    const tail = (t.ref ? 58 : 0) + 52;                     // cita y fecha
+    const refLine = (txt) => {
+      ctx.fillStyle = gold; spacing(6);
+      let rs = 30; do { ctx.font = '500 ' + rs + 'px Jost, sans-serif'; rs -= 2; } while (ctx.measureText(txt.toUpperCase()).width > 940 && rs > 18);
+      return txt.toUpperCase();
+    };
     do {
       ctx.font = 'italic 300 ' + size + 'px Jost, sans-serif';
       lines = wrapLines(ctx, '“' + t.text + '”', 900);
       lh = size * 1.38; size -= 2;
-    } while (lines.length * lh + tail > AREA_BOT - AREA_TOP && size > 26);
-    const blockH = lines.length * lh + tail;
+    } while (lines.length * lh + head + tail > AREA_BOT - AREA_TOP && size > 26);
+    const blockH = lines.length * lh + head + tail;
     let y = AREA_TOP + Math.max(0, (AREA_BOT - AREA_TOP - blockH) / 2);
+    if (t.label) { const l = refLine(t.label); ctx.fillText(l, FLYER_W / 2, y + 30); y += head; }
+    ctx.font = 'italic 300 ' + (size + 2) + 'px Jost, sans-serif';
     ctx.fillStyle = ink; spacing(0);
     lines.forEach((ln) => { y += lh; ctx.fillText(ln, FLYER_W / 2, y - lh * 0.22); });
-    if (t.ref) {
-      ctx.fillStyle = gold; spacing(6);
-      let rs = 30; do { ctx.font = '500 ' + rs + 'px Jost, sans-serif'; rs -= 2; } while (ctx.measureText(t.ref.toUpperCase()).width > 940 && rs > 18);
-      ctx.fillText(t.ref.toUpperCase(), FLYER_W / 2, y + 58);
-    }
+    if (t.ref) { const r = refLine(t.ref); ctx.fillText(r, FLYER_W / 2, y + 58); y += 58; }
     const d = f.date;
     ctx.fillStyle = soft; ctx.font = '400 22px Jost, sans-serif'; spacing(4);
-    ctx.fillText((WEEKDAYS[d.getDay()] + ', ' + d.getDate() + ' de ' + MONTHS[d.getMonth()] + ' de ' + d.getFullYear()).toUpperCase(), FLYER_W / 2, y + 100);
+    ctx.fillText((WEEKDAYS[d.getDay()] + ', ' + d.getDate() + ' de ' + MONTHS[d.getMonth()] + ' de ' + d.getFullYear()).toUpperCase(), FLYER_W / 2, y + 46);
     // Firma (la de Richarh, la misma del encabezado y de la lámina del sistema).
     spacing(0);
     if (f.name) drawSignature(ctx, f.name, FLYER_W - 64, FLYER_H - 96, 52, ink);
