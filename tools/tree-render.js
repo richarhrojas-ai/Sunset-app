@@ -335,6 +335,8 @@
     if (opts.background) { ctx.fillStyle = opts.background; ctx.fillRect(0, 0, S, S); }
     const cx = S / 2, cy = S * 0.46, R = S * 0.42;
 
+    // Con opts.silhouette solo se dibuja el árbol, de un color plano (la silueta para la lámina del sistema).
+    if (!opts.silhouette) {
     // Halo suave y dorado alrededor del sol: da un borde limpio y luminoso.
     const halo = ctx.createRadialGradient(cx, cy, R * 0.96, cx, cy, R * 1.1);
     halo.addColorStop(0, 'rgba(246,170,60,0.6)');
@@ -365,6 +367,7 @@
     glow.addColorStop(1, 'rgba(255,190,80,0)');
     ctx.fillStyle = glow; ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
     ctx.restore();
+    }
 
     // ── Árbol del logo ──
     // Se dibuja en una capa aparte, se mide y se escala para que la copa entre en el sol con aire a los
@@ -517,6 +520,11 @@
         ctx.stroke();
       });
     });
+    if (opts.silhouette) {
+      ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.globalCompositeOperation = 'source-in'; ctx.fillStyle = opts.silhouette;
+      ctx.fillRect(0, 0, canvas.width, canvas.height); ctx.restore();
+    }
   }
 
   window.SunsetTreeRender = { render: render, logo: logo };
