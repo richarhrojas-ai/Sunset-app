@@ -5,7 +5,7 @@
   *{box-sizing:border-box;margin:0;padding:0}
   body{width:1080px;height:1520px;position:relative;overflow:hidden;background:#f6f5f2;font-family:'Nunito',sans-serif;}
   /* Fondo: dos estilos, elegidos con SUNSET_BG ('sol' o 'limpio'). Ambos en armonía con el logo. */
-  body.sol{background:linear-gradient(#FCF9F3,#F5EFE4);}
+  body.sol{background:#FFFFFF;}
   .sun{display:none;position:absolute;left:50%;top:420px;width:960px;height:960px;margin-left:-480px;border-radius:50%;overflow:hidden;opacity:.075;
     background:linear-gradient(to bottom,#E4442A 0%,#EC6630 30%,#F2903A 52%,#F6BC36 70%,#FBE78C 100%);}
   .sun::after{content:'';position:absolute;left:0;right:0;top:56%;bottom:0;background:repeating-linear-gradient(to bottom,transparent 0 58px,#FFFFFF 58px 74px);}
@@ -46,7 +46,7 @@
   </svg>
 </div>
 <script>
-document.body.className = window.SUNSET_BG || 'limpio';
+document.body.className = window.SUNSET_BG || 'sol';
 // Las dimensiones y palabras vienen de la app (render.cjs las inyecta desde netlify/content/data.mjs).
 const FULL = { 'Ahorro T.': 'Ahorro de Tiempo', 'Equipo Aux.': 'Equipo de Auxilio', 'V. Cristiana': 'Vida Cristiana' };
 const D = window.SUNSET_BOARD.dimensions.map((d, i) => [d, window.SUNSET_BOARD.board[i].map(w => FULL[w] || w)]);
