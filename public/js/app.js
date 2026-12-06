@@ -992,14 +992,23 @@
     stale.board = false;
     const board = $('board');
     board.innerHTML = '';
-    const champCell = function (best, crown) {
-      const sq = el('div', 'sq champ' + (crown ? ' crown' : ''));
+    const champCell = function (best, crown, dark) {
+      const sq = el('div', 'sq champ' + (crown ? ' crown' : '') + (dark ? ' dark' : ''));
       const lbl = el('span', 'lbl', best ? best.word : '—');
       if (best) lbl.appendChild(el('small', null, Math.round(best.m * 100) + '%'));
+      // Como en el ajedrez: la fila y la columna 8 coronan (dama) y la esquina es el rey.
+      if (!best) { lbl.textContent = ''; sq.classList.add('empty'); }   // la pieza es decorativa: se dibuja con CSS
       sq.appendChild(lbl);
       sq.title = crown ? 'Campeona general' : 'Campeona de la línea';
       return sq;
     };
+    // Coordenadas del tablero: arriba los 7 colores, al costado las 7 dimensiones; la 8.ª, la corona.
+    const files = $('boardFiles'), ranks = $('boardRanks');
+    files.innerHTML = ''; ranks.innerHTML = '';
+    Y.themes.forEach(function (t) { const i = el('i'); i.style.background = treeOf(t.name).ink[0]; i.title = t.name; files.appendChild(el('span')).appendChild(i); });
+    files.appendChild(el('span', 'piece', '\u265B\uFE0E'));
+    for (let r = 0; r < 7; r++) { const s = el('span'); s.title = Y.dimensions[r]; s.appendChild(dimIcon(r)); ranks.appendChild(s); }
+    ranks.appendChild(el('span', 'piece', '\u265B\uFE0E'));
     for (let r = 0; r < 8; r++) {
       for (let c = 0; c < 8; c++) {
         if (r < 7 && c < 7) {
@@ -1019,9 +1028,9 @@
           sq.addEventListener('click', function () { goTo(Y, nextEvalWeek(Y, word, viewing)); });
           board.appendChild(sq);
         } else if (r < 7) {
-          board.appendChild(champCell(champion(Y.board[r]), false));
+          board.appendChild(champCell(champion(Y.board[r]), false, (r + c) % 2));
         } else if (c < 7) {
-          board.appendChild(champCell(champion(Y.board.map((row) => row[c])), false));
+          board.appendChild(champCell(champion(Y.board.map((row) => row[c])), false, (r + c) % 2));
         } else {
           board.appendChild(champCell(champion([].concat.apply([], Y.board)), true));
         }
