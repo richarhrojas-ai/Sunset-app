@@ -378,7 +378,7 @@
     // Tronco más largo hacia abajo: la copa queda cerca del centro (donde el sol es más ancho) y la base,
     // cerca del borde inferior.
     // Copa: densidad de hojas, relleno de la cúpula y de los hombros, y profundidad de ramas.
-    const cr = Object.assign({ dens: 0.75, dome: 1, shoulder: 1, depth: 6, petal: 1 }, opts.crown || {});
+    const cr = Object.assign({ dens: 0.75, dome: 1, shoulder: 1, depth: 6, petal: 1, holes: 6, holeK: 2.6, seed: 21 }, opts.crown || {});   // claros: variante C, la oficial
     const form = Object.assign({}, FORMS.leafy, { thick: 1.45, trunkK: 1.55, depth: cr.depth }, cr.form || {});
     const rand = rng(11);
     const base = cy + R * 0.84;
