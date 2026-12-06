@@ -2449,12 +2449,12 @@
     spacing(0);
     // Con destinatario, su nombre va arriba, sobre el suelo del paisaje (ahí hay aire), y el agradecimiento debajo.
     if (f.to) {
-      let ns = 46; do { ctx.font = 'italic 400 ' + ns + 'px Jost, sans-serif'; ns -= 2; } while (ctx.measureText(f.to).width > 960 && ns > 30);
-      ctx.fillStyle = ink; ctx.fillText(f.to, FLYER_W / 2, f.msg ? IMG_H - 4 : msgY);
-      if (f.msg) msgY += 34;
+      let ns = 60; do { ctx.font = 'italic 400 ' + ns + 'px Jost, sans-serif'; ns -= 2; } while (ctx.measureText(f.to).width > 960 && ns > 30);
+      ctx.fillStyle = ink; ctx.fillText(f.to, FLYER_W / 2, msgY + 6);
+      if (f.msg) msgY += 60;   // el gracias, más chico y con aire debajo del nombre
     }
     if (f.msg) {
-      let ms = 50; do { ctx.font = 'italic 500 ' + ms + 'px Jost, sans-serif'; ms -= 2; } while (ctx.measureText(f.msg).width > 960 && ms > 34);
+      let ms = f.to ? 38 : 50; do { ctx.font = 'italic 500 ' + ms + 'px Jost, sans-serif'; ms -= 2; } while (ctx.measureText(f.msg).width > 960 && ms > 34);
       ctx.fillStyle = gold; ctx.fillText(f.msg, FLYER_W / 2, msgY);
     }
     const AREA_TOP = msgY + 50, AREA_BOT = FLYER_H - 215;   // etiqueta + frase + cita + fecha; abajo, aire hasta la firma
