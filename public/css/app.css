@@ -513,7 +513,7 @@ h2.dq-label{margin-top:0;}
 :root[data-theme="day"] .hero{color:var(--ink);}
 :root[data-theme="day"] .hero::after{background:linear-gradient(to bottom,color-mix(in srgb,var(--bg-top) 70%,transparent),transparent 30%),linear-gradient(to top,color-mix(in srgb,var(--bg-low) 92%,transparent),transparent 32%);}
 :root[data-theme="day"] .logo-slogan,:root[data-theme="day"] .header-date small,:root[data-theme="day"] .week-eyebrow,:root[data-theme="day"] .tree-name{color:var(--txt2);}
-:root[data-theme="day"]:not([data-sky="dark"]) .logo-word{color:#45250F;}   /* mismo bronce oscuro del pie */
+:root[data-theme="day"]:not([data-sky="dark"]) .logo-word{color:#2A2522;}   /* negro suave, igual que el pie */
 :root[data-theme="day"] .dim-ico{color:var(--ink);}
 :root[data-theme="day"] .dim.is-eval .dim-ico{filter:drop-shadow(0 0 1.5px rgba(232,150,10,1)) drop-shadow(0 0 7px rgba(240,168,48,.85));}
 :root[data-theme="day"] .dim.is-eval::after{background:#d58a00;box-shadow:0 0 8px rgba(240,168,48,.8);}
@@ -761,8 +761,8 @@ h2.dq-label{margin-top:0;}
 /* Firma al final de la página: logo mediano, Sunset y Soluciones Prácticas, centrados */
 .foot-brand{display:flex;flex-direction:column;align-items:center;gap:0;padding:40px 16px 52px;text-align:center;}
 .foot-logo{width:160px;height:160px;display:block;margin-bottom:-19px;}   /* el dibujo deja aire abajo: «Sunset» se acerca */
-.foot-word{font-family:'Nunito',var(--sans);font-size:34px;font-weight:800;letter-spacing:.3px;line-height:1;color:#FFFFFF;}   /* noche: blanco; día: bronce oscuro del árbol */
-:root[data-theme="day"] .foot-word{color:#45250F;}
+.foot-word{font-family:'Nunito',var(--sans);font-size:34px;font-weight:800;letter-spacing:.3px;line-height:1;color:#FFFFFF;}   /* noche: blanco; día: negro suave */
+:root[data-theme="day"] .foot-word{color:#2A2522;}
 .foot-slogan{font-size:12.5px;font-weight:300;letter-spacing:.3em;text-transform:uppercase;color:var(--txt2);margin-top:3px;}
 .foot-motto{max-width:340px;margin:16px auto 0;font-size:13.5px;font-style:italic;font-weight:300;line-height:1.6;color:var(--txt2);}
 .welcome-motto{margin-top:12px;font-size:13.5px;font-style:italic;line-height:1.6;color:var(--txt2);}
